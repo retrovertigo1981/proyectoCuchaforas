@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Proyecto Cuchaforas - Próximamente</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Courier New', monospace;
+        background: #000;
+        color: #fff;
+        line-height: 1.5;
+        overflow-x: hidden;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 60px 20px;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 80px;
+        border-bottom: 3px solid #fff;
+        padding-bottom: 40px;
+      }
+
+      .logo-container {
+        width: 180px;
+        height: 180px;
+        margin: 0 auto 30px;
+        border: 3px solid #fff;
+        background-color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .logo-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .wip-badge {
+        display: inline-block;
+        background: #fff;
+        color: #000;
+        padding: 10px 25px;
+        font-size: 14px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        border: 3px solid #fff;
+      }
+
+      .main-content {
+        background: #000;
+        border: 3px solid #fff;
+        padding: 50px;
+        margin-bottom: 40px;
+      }
+
+      h1 {
+        font-size: 3em;
+        color: #fff;
+        margin-bottom: 20px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: -1px;
+        line-height: 1.1;
+      }
+
+      .subtitle {
+        font-size: 1.2em;
+        color: #fff;
+        margin-bottom: 40px;
+        border-left: 5px solid #fff;
+        padding-left: 20px;
+      }
+
+      .description {
+        font-size: 1em;
+        margin-bottom: 30px;
+        text-align: left;
+      }
+
+      .highlight-box {
+        background: #fff;
+        color: #000;
+        border: 3px solid #fff;
+        padding: 30px;
+        margin: 40px 0;
+      }
+
+      .highlight-box h2 {
+        color: #000;
+        margin-bottom: 20px;
+        font-size: 1.5em;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .highlight-box ul {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .highlight-box li {
+        padding: 8px 0;
+        border-bottom: 1px solid #000;
+      }
+
+      .highlight-box li:last-child {
+        border-bottom: none;
+      }
+
+      .highlight-box li:before {
+        content: '→ ';
+        font-weight: bold;
+      }
+
+      .cta-section {
+        text-align: center;
+        margin-top: 60px;
+        padding-top: 40px;
+        border-top: 3px solid #fff;
+      }
+
+      .cta-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #fff;
+        color: #000;
+        padding: 20px 50px;
+        text-decoration: none;
+        font-size: 1.1em;
+        font-weight: bold;
+        margin: 10px;
+        border: 3px solid #fff;
+        transition: all 0.2s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        min-height: 65px;
+      }
+
+      .cta-button:hover {
+        background: #000;
+        color: #fff;
+      }
+
+      .social-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: #000;
+        color: #fff;
+        padding: 20px 50px;
+        text-decoration: none;
+        font-size: 1.1em;
+        font-weight: bold;
+        margin: 10px;
+        border: 3px solid #fff;
+        transition: all 0.2s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        min-height: 65px;
+      }
+
+      .social-link:hover {
+        background: #fff;
+        color: #000;
+      }
+
+      .instagram-icon {
+        width: 24px;
+        height: 24px;
+      }
+
+      footer {
+        text-align: center;
+        padding: 40px 20px;
+        border-top: 3px solid #fff;
+        font-size: 0.9em;
+      }
+
+      footer p {
+        margin-bottom: 10px;
+      }
+
+      .date-notice {
+        background: #fff;
+        color: #000;
+        padding: 15px;
+        margin: 30px 0;
+        border: 3px solid #fff;
+        font-weight: bold;
+        text-align: center;
+        text-transform: uppercase;
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 40px 15px;
+        }
+
+        .main-content {
+          padding: 30px 20px;
+        }
+
+        h1 {
+          font-size: 2em;
+        }
+
+        .subtitle {
+          font-size: 1em;
+        }
+
+        .logo-container {
+          width: 140px;
+          height: 140px;
+        }
+
+        .highlight-box {
+          padding: 20px 15px;
+        }
+
+        .highlight-box h2 {
+          font-size: 1.2em;
+        }
+
+        .cta-button,
+        .social-link {
+          display: flex;
+          margin: 15px 0;
+          width: 100%;
+          padding: 18px 25px;
+          font-size: 0.95em;
+        }
+
+        .wip-badge {
+          font-size: 12px;
+          padding: 8px 20px;
+        }
+
+        footer {
+          font-size: 0.85em;
+          padding: 30px 15px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        h1 {
+          font-size: 1.6em;
+        }
+
+        .subtitle {
+          font-size: 0.95em;
+        }
+
+        .logo-container {
+          width: 120px;
+          height: 120px;
+        }
+
+        .description {
+          font-size: 0.95em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="wip-badge">[ Work in Progress ]</div>
+      </header>
+
+      <main class="main-content">
+        <h1>Proyecto Cuchaforas</h1>
+        <p class="subtitle">
+          Honrando la Resistencia Creativa en Tiempos de Crianza
+        </p>
+
+        <p class="description">
+          <strong>CUCHAFORAS</strong> es una iniciativa que busca honrar y
+          visibilizar a las mujeres artesanas de Chile que, en medio de los
+          procesos de crianza y cuidados, han logrado sostener su pasión
+          creativa y su oficio. Este proyecto Fondart celebra la fuerza, la
+          dedicación y el ingenio de mujeres que, con sus manos e historias, han
+          cultivado el arte de la resistencia.
+        </p>
+
+        <div class="highlight-box">
+          <h2>¿Qué es Cuchaforas?</h2>
+          <p>
+            Estamos tallando cucharas de madera que regalaremos a cada mujer
+            artesana seleccionada. Cada cuchara representa la fuerza y el
+            ingenio de mujeres que han mantenido viva su creatividad mientras
+            cuidan, crían y sostienen. Tu historia dará vida y significado a
+            cada una de estas piezas.
+          </p>
+        </div>
+
+        <div class="highlight-box">
+          <h2>Buscamos mujeres artesanas que:</h2>
+          <ul>
+            <li>
+              Sean creadoras en cualquier disciplina artesanal (textil,
+              cerámica, orfebrería, madera, etc.)
+            </li>
+            <li>Estén o hayan estado en procesos de crianza o cuidado</li>
+            <li>Deseen compartir su historia de vida y su obra</li>
+          </ul>
+        </div>
+
+        <div class="highlight-box">
+          <h2>¿Qué ofrecemos?</h2>
+          <ul>
+            <li>
+              Visibilidad: Tu arte y relato serán parte de nuestra Cartografía
+              Artística Digital
+            </li>
+            <li>
+              Reconocimiento: Ser parte de un proyecto que celebra la
+              resistencia creativa
+            </li>
+            <li>
+              Comunidad: Conectar con otras mujeres artesanas con experiencias
+              similares
+            </li>
+            <li>
+              ¡Participación gratuita! Este es un Proyecto Fondart dedicado a
+              visibilizar mujeres y sus oficios
+            </li>
+          </ul>
+        </div>
+
+        <p class="description" style="margin-top: 30px">
+          <strong>No estás sola, somos muchas más.</strong> Queremos escucharte
+          y conocer tu perspectiva.
+        </p>
+
+        <div class="date-notice">
+          Plazo de inscripciones: 30 de septiembre de 2025
+        </div>
+
+        <p style="text-align: center; margin-top: 20px">
+          Contacto:
+          <a
+            href="mailto:barro.servicios@gmail.com"
+            style="color: #fff; text-decoration: underline"
+            >barro.servicios@gmail.com</a
+          >
+        </p>
+
+        <div class="cta-section">
+          <a
+            href="https://docs.google.com/forms/d/e/1FAIpQLSeLGUiPnphA9Iz8UXWdmYqErf1PER92us2Fcw8hKfWlmR0aqg/viewform"
+            target="_blank"
+            class="cta-button"
+          >
+            Inscríbete Aquí
+          </a>
+
+          <a
+            href="https://www.instagram.com/proyectocuchaforas/"
+            target="_blank"
+            class="social-link"
+          >
+            <svg
+              class="instagram-icon"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+              />
+            </svg>
+            Instagram
+          </a>
+        </div>
+      </main>
+
+      <footer>
+        <p>
+          <strong
+            >PROYECTO FINANCIADO POR EL FONDO NACIONAL DE DESARROLLO CULTURAL Y
+            LAS ARTES</strong
+          >
+        </p>
+        <p>
+          ÁMBITO NACIONAL DE FINANCIAMIENTO | LÍNEA ARTESANÍA | CONVOCATORIA
+          2025
+        </p>
+        <p>
+          MINISTERIO DE LAS CULTURAS, LAS ARTES Y EL PATRIMONIO | GOBIERNO DE
+          CHILE
+        </p>
+        <p style="margin-top: 30px">[ SITIO WEB DEFINITIVO PRÓXIMAMENTE ]</p>
+      </footer>
+    </div>
+  </body>
+</html>

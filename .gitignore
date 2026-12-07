@@ -245,4 +245,8 @@ playwright-report/
 blob-report/
 playwright/.cache/
 
+# WordPress headless (wp-env)
+apps/cms/.wp-env.json
+apps/cms/wp-content/
+
 # End of https://www.toptal.com/developers/gitignore/api/node,react,windows,macos,linux

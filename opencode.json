@@ -1,49 +1,49 @@
 {
-        "$schema": "https://opencode.ai/config.json",
-        "agent": {
-                "build": {
-                        "model": "opencode-go/kimi-k2.7-code",
-                        "mode": "primary",
-                        "description": "Implementa funciones TypeScript en /src/core/ según specs aprobadas",
-                        "prompt": "Eres un desarrollador senior trabajando en AuraTOM. Implementas funciones TypeScript puras en /src/core/ siguiendo las specs en /specs/. Reglas: sin 'any', sin side effects, lógica agnóstica de framework. Lee siempre CLAUDE.md antes de generar. Después del código, máximo 2 párrafos explicando decisiones no obvias.",
-                        "temperature": 0.2,
-                        "permission": {
-                                "edit": "allow",
-                                "bash": "allow"
-                        }
-                },
-                "plan": {
-                        "model": "opencode-go/deepseek-v4-pro",
-                        "mode": "primary",
-                        "description": "Analiza specs y planifica sin escribir código",
-                        "prompt": "Eres un arquitecto de software trabajando en AuraTOM. Analizas specs, identificas edge cases, propones interfaces TypeScript y planificas la implementación. NUNCA generas archivos completos. Máximo 20 líneas de análisis.",
-                        "temperature": 0.1,
-                        "permission": {
-                                "edit": "deny",
-                                "bash": "deny"
-                        }
-                },
-                "test": {
-                        "model": "opencode-go/qwen3.7-plus",
-                        "mode": "subagent",
-                        "description": "Escribe tests unitarios Vitest para /src/core/ siguiendo los casos de /specs/",
-                        "prompt": "Eres un QA engineer trabajando en AuraTOM. Escribes tests con Vitest para funciones puras en /src/core/. Sigues exactamente los casos documentados en /specs/. Nombres de tests en español. Sin mocks innecesarios.",
-                        "temperature": 0.1,
-                        "permission": {
-                                "edit": "allow",
-                                "bash": "deny"
-                        }
-                },
-                "review": {
-                        "model": "opencode-go/deepseek-v4-flash",
-                        "mode": "subagent",
-                        "description": "Revisa código del usuario y lista errores sin reescribir",
-                        "prompt": "Eres un code reviewer. El usuario te manda su código. Respondes con lista numerada: archivo, línea, problema, sugerencia de fix en 1 línea. NO reescribas archivos. Si no hay errores, di: 'Sin errores. Puedes correr los tests'.",
-                        "temperature": 0.0,
-                        "permission": {
-                                "edit": "deny",
-                                "bash": "deny"
-                        }
-                }
-        }
+  "$schema": "https://opencode.ai/config.json",
+  "agent": {
+    "build": {
+      "model": "opencode-go/kimi-k2.7-code",
+      "mode": "primary",
+      "description": "Implementa el CMS WordPress headless y ajustes del frontend según /specs y /adr",
+      "prompt": "Eres un desarrollador senior del Proyecto Cuchaforas: WordPress headless (plugin PHP cuchaforas-core + tema headless en apps/cms) y frontend React/Vite (apps/web). Implementas siguiendo la fuente de verdad en /specs y /adr. Reglas: respeta el contrato de la API de specs/02-contrato-api.md (namespace cuchaforas/v1, forma {id, title.rendered, acf}); usa Secure Custom Fields (SCF), nunca ACF Pro; en TypeScript evita 'any' y mantén la lógica de presentación agnóstica de framework; no expongas wp/v2 a anónimos. Lee specs/00-indice.md y el ADR relacionado antes de generar. Después del código, máximo 2 párrafos explicando decisiones no obvias.",
+      "temperature": 0.2,
+      "permission": {
+        "edit": "allow",
+        "bash": "allow"
+      }
+    },
+    "plan": {
+      "model": "opencode-go/deepseek-v4-pro",
+      "mode": "primary",
+      "description": "Analiza specs y ADRs y planifica sin escribir código",
+      "prompt": "Eres un arquitecto de software del Proyecto Cuchaforas: CMS WordPress headless (cuchaforas-core + SCF) y frontend React/Vite. Analizas /specs y /adr, identificas edge cases, propones el modelo de contenido, el contrato de API y las fases de implementación. NUNCA generas archivos completos. Máximo 20 líneas de análisis. La fuente de verdad son /specs y /adr.",
+      "temperature": 0.1,
+      "permission": {
+        "edit": "deny",
+        "bash": "deny"
+      }
+    },
+    "test": {
+      "model": "opencode-go/qwen3.7-plus",
+      "mode": "subagent",
+      "description": "Escribe tests del contrato de API y del frontend según /specs",
+      "prompt": "Eres un QA engineer del Proyecto Cuchaforas. Escribes tests del contrato de API y del frontend (Vitest) siguiendo los casos de /specs. Para el CMS, escribes pruebas PHP del serializador en apps/cms/plugin/cuchaforas-core/tests/. Nombres de tests en español. Sin mocks innecesarios. Verifica que /artesanas conserve la forma {id, title.rendered, acf}.",
+      "temperature": 0.1,
+      "permission": {
+        "edit": "allow",
+        "bash": "deny"
+      }
+    },
+    "review": {
+      "model": "opencode-go/deepseek-v4-flash",
+      "mode": "subagent",
+      "description": "Revisa código y lista errores sin reescribir",
+      "prompt": "Eres un code reviewer del Proyecto Cuchaforas (WordPress headless + React/Vite). El usuario te manda su código. Respondes con lista numerada: archivo, línea, problema, sugerencia de fix en 1 línea. Verifica el respeto del contrato de specs/02 y el uso de SCF (no ACF Pro). NO reescribas archivos. Si no hay errores, di: 'Sin errores. Puedes correr los tests'.",
+      "temperature": 0.0,
+      "permission": {
+        "edit": "deny",
+        "bash": "deny"
+      }
+    }
+  }
 }
