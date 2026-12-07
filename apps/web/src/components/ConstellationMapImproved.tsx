@@ -4,7 +4,6 @@ import { motion } from 'framer-motion';
 import { ZoomIn, ZoomOut, Maximize2 } from 'lucide-react';
 import { Howl } from 'howler';
 import type { Artesana as BasicArtesanaType } from '@/data/artesanas';
-import mapaTopografico from '@/assets/img/mapa_topografico_cuchaforas.svg';
 import { getColorForArtesana } from '@/utils/colors';
 import { createSeededRandom, hashString } from '@/lib/deterministic';
 
@@ -36,9 +35,9 @@ const distributeRadially = (artesanas: BasicArtesanaType[]): Artesana[] => {
   const centerX = WORLD_DIMENSIONS.width / 2;
   const centerY = WORLD_DIMENSIONS.height / 2;
   const count = artesanas.length;
-  const baseRadius = 400;
-  const extraRadius = Math.sqrt(count) * 80;
-  const maxRadius = baseRadius + extraRadius;
+  const baseRadius = 240;
+  const extraRadius = Math.sqrt(count) * 45;
+  const maxRadius = Math.min(baseRadius + extraRadius, 480);
   const numRings = Math.max(1, Math.ceil(Math.sqrt(count / Math.PI)));
   const pointsPerRing = Math.ceil(count / numRings);
 
@@ -540,8 +539,8 @@ export default function ConstellationMapImproved({
   return (
     <div className="relative w-full h-screen overflow-hidden bg-[#634b08]">
       <img
-        src={mapaTopografico}
-        alt="Mapa Topográfico Cuchaforas"
+        src="/bg_mapa_zoom_1.webp"
+        alt="Cuchara tallada de Cuchaforas"
         className="absolute inset-0 w-full h-full object-cover pointer-events-none"
         loading="lazy"
       />

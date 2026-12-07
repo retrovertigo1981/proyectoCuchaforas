@@ -5,7 +5,6 @@ import { Howl } from 'howler';
 import { Volume2, VolumeX } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
 import { useMobile } from '@/hooks/useMobile';
-import artesana1 from '@/assets/img/artesana1.jpg';
 import cuchafora from '@/assets/img/cuchaforas_logo_negro - copia.png';
 
 const AUDIO_SRC = '/sonidos/Voz_cuchaforas.mp3';
@@ -102,7 +101,7 @@ const Inicio = () => {
   return (
     <div id="main-content" className="h-screen bg-background overflow-hidden">
       <motion.img
-        src={artesana1}
+        src="/cuchaforas_home_image.webp"
         alt="Artesana Background"
         initial={{ scale: 1 }}
         animate={{ scale: 1.5 }}

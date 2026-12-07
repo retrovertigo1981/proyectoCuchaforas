@@ -1,199 +1,371 @@
-import { motion } from 'framer-motion';
-import cucharaMadera from '@/assets/img/cucharas-madera.png';
-import cucharaMadera2 from '@/assets/img/cucharas-madera-2.png';
-import artesanaCuchaforas from '@/assets/img/artesana-cuchaforas.png';
+import { Link } from 'react-router';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import { Banner } from '@/components/Banner';
 import { Footer } from '@/components/Footer';
 
+const fadeUp = {
+  initial: { opacity: 0, y: 32 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: '-80px' },
+  transition: { duration: 0.7, ease: 'easeOut' as const },
+};
+
 export default function Proyecto() {
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 30,
+    mass: 0.4,
+  });
+
   return (
     <div className="min-h-screen bg-background">
       <Banner />
-      <main id="main-content" className="pt-20 sm:pt-24">
-        {/* Hero Section */}
-        <section className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 text-center">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="flex justify-center items-center gap-5 text-4xl sm:text-5xl lg:text-6xl font-display font-bold text-foreground mb-6"
+
+      {/* Progreso de lectura */}
+      <motion.div
+        style={{ scaleX: progress }}
+        className="fixed top-0 left-0 right-0 z-[60] h-1 origin-left bg-brand-mustard"
+        aria-hidden="true"
+      />
+
+      {/* HERO */}
+      <section className="relative flex min-h-[92vh] items-end overflow-hidden">
+        <img
+          src="/cuchaforas_home_image.webp"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/20" />
+        <div className="relative z-10 container mx-auto px-4 pb-16 pt-32 sm:px-6 lg:px-8">
+          <motion.p
+            {...fadeUp}
+            className="font-editorial mb-4 text-sm uppercase tracking-[0.3em] text-brand-mustard-light sm:text-base"
           >
-            <div className="w-9 h-9 bg-foreground rounded-full"></div>
-            Proyecto
+            Proyecto Fondart · Ministerio de las Culturas
+          </motion.p>
+          <motion.h1
+            {...fadeUp}
+            className="font-editorial mb-4 text-5xl font-semibold leading-[0.95] text-white sm:text-7xl lg:text-8xl"
+          >
+            Cucháforas
           </motion.h1>
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg sm:text-xl text-foreground max-w-3xl mx-auto"
+            {...fadeUp}
+            className="font-editorial max-w-2xl text-xl text-white/90 sm:text-2xl"
           >
-            Cucháforas: objetos poéticos de artesanía para la resistencia & la
-            crianza.
+            Sobre criar y crear en estos tiempos
           </motion.p>
-        </section>
-
-        {/* Story Sections */}
-        <div className="space-y-20 sm:space-y-32 pb-20">
-          {/* ¿Qué es Cuchaforas? */}
-          <section className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-100px' }}
-              transition={{ duration: 0.8 }}
-                className="grid md:grid-cols-2 gap-8 lg:gap-16 items-start"
-            >
-              <div className="order-2 md:order-1">
-                <div className="space-y-4 text-base sm:text-lg text-foreground leading-relaxed italic">
-                  <p>
-                    “Este proyecto emerge –sin saberlo– el mismo día en que mi
-                    hijo nació, hace dos años. Y se cristaliza hoy, cuando puedo
-                    mirar atrás, revisar nuestra historia y darme cuenta de la
-                    importancia de visibilizar las maternidades diversas, la
-                    crianza y los espacios de cuidado en soledad. Criar o cuidar
-                    a alguien sin apoyo de otro, te lleva a desarrollar una
-                    fortaleza profunda desde el amor, pero también genera una
-                    tensión y un tedio con la rutina de lo cotidiano. Y con
-                    ello, un cansancio físico, emocional y creativo. A nivel
-                    personal, fue en ese contexto de entrega y de imposibilidad
-                    de tiempos creativos, cuando la mirada comenzó a enfocarse
-                    en algunos elementos cotidianos que me acompañaban. Así́ que,
-                    para resistir, comencé́ a dotarlos de una complejidad
-                    creativa. La cuchara de palo emergió́ como símbolo claro y
-                    sólido de resistencia creativa, y comencé́ a re-observarlas
-                    desde mi oficio de artesana con el fin de intentar
-                    transformarla”. (Camila Rojas Contardo, artesana).
-                  </p>
-                </div>
-              </div>
-              <div className="order-1 md:order-2">
-                <div className="aspect-[4/3] rounded-2xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
-                  {/* <span className="text-white">Imagen: Cucharas talladas</span> */}
-                  <img
-                    src={cucharaMadera}
-                    alt="Cucharas talladas"
-                    className="rounded-2xl object-contain"
-                  />
-                </div>
-              </div>
-            </motion.div>
-          </section>
-
-          {/* El Contexto 1 */}
-          <section className="bg-muted/30 py-16 sm:py-20">
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-100px' }}
-              transition={{ duration: 0.8 }}
-              className="container mx-auto px-4 sm:px-6 lg:px-8"
-            >
-              <div className="grid md:grid-cols-2 gap-8 lg:gap-16 items-start">
-                <div className="rounded-2xl bg-gradient-to-br from-secondary/20 to-primary/20">
-                  <img
-                    src={artesanaCuchaforas}
-                    alt="Artesana trabajando"
-                    className="rounded-2xl object-cover w-full h-full"
-                  />
-                </div>
-
-                <div>
-                  <div className="space-y-4 text-base sm:text-lg text-foreground leading-relaxed">
-                    <p>
-                      Este proyecto se soñó siempre como un regalo, porque
-                      queríamos/queremos y buscamos, visibilizar a distintas
-                      mujeres artesanas/artistas/hacedoras de oficios, que hayan
-                      pasado o estén pasando por la etapa de criar y crear al
-                      mismo tiempo. Nos moviliza la idea de conocer sus
-                      historias, nos preguntamos cómo lo han hecho o cómo lo
-                      están haciendo para que esa creatividad no se pierda en
-                      los haceres de lo cotidiano, en el cansancio, en la falta
-                      de recursos diarios. Saber incluso ¿cómo habrán nutrido su
-                      creación a partir de la crianza? Las buscamos porque nos
-                      queremos unir a ese flujo materno-creativo para dejar de
-                      sentirnos solas.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </section>
-          <section className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-100px' }}
-              transition={{ duration: 0.8 }}
-                className="grid md:grid-cols-2 gap-8 lg:gap-16 items-start"
-            >
-              <div className="order-2 md:order-1">
-                <div className="space-y-4 text-base sm:text-lg text-foreground leading-relaxed italic">
-                  <p>
-                    ¿Cómo podemos las mujeres artesanas crear en las etapas de
-                    crianza? ¿Cómo podemos crear en medio de la desigualdad
-                    parental? ¿Cómo podemos crear desde lo cotidiano? ¿A cuántas
-                    mujeres artesanas/artistas más les pasa algo similar? ¿Dónde
-                    están? ¿Cómo lograron gestionar lo cotidiano y su
-                    oficio?{' '}
-                  </p>
-                </div>
-              </div>
-              <div className="order-1 md:order-2">
-                <div className="aspect-[4/3] rounded-2xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
-                  {/* <span className="text-white">Imagen: Cucharas talladas</span> */}
-                  <img
-                    src={cucharaMadera2}
-                    alt="Cucharas talladas"
-                    className="rounded-2xl object-cover"
-                  />
-                </div>
-              </div>
-            </motion.div>
-
-            {/* El Regalo */}
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-100px' }}
-              transition={{ duration: 0.8 }}
-              className="mt-12"
-            >
-              <div className="space-y-4 text-base sm:text-lg text-foreground leading-relaxed">
-                <p>
-                  Explorando el cómo compatibilizar el estado creativo con el
-                  estado criando, llegamos a la necesidad de regalar un objeto
-                  hecho a mano para cada una de ellas, como una ofrenda. Una
-                  ofrenda por haber seguido o seguir creando, jugando y
-                  cuestionándose, por haber mantenido e insistido con ese
-                  llamado creativo. Regalamos cucharas. Regalamos Cuchaforas,
-                  cucharas y metáforas devenidas en objeto.
-                </p>
-                <p>
-                  ¿Pero por qué lo hacemos? La cuchara la invocamos como una
-                  mezcla de símbolo y de gesto de lo cotidiano. No es la cuchara
-                  vista desde el estereotipo de símbolo de la cocina, es más
-                  bien la cuchara como herramienta de lo nutricio, del objeto
-                  más usado de la casa, esa cuchara que sirve para todo, que va
-                  de la sopa al golpe duro de una cacerola en protesta. La
-                  cuchara que se vuelve metáfora y nos iguala y nos hermana.
-                </p>
-                <p>
-                  Este proyecto, por lo tanto, pretende ser una contribución a
-                  visibilizar las historias de vida y amor de seres que se sanan
-                  a través de la artesanía y que logran transformar sus pasos
-                  cotidianos en arte.
-                </p>
-                <p>
-                  Contribuir, asimismo, a visibilizar –a través de la creación
-                  de una Cartografía Artística Digital– el oficio y los procesos
-                  creativos de mujeres artesanas/artistas a cargo de espacios de
-                  crianza y cuidado, presentes en diversos territorios.
-                </p>
-              </div>
-            </motion.div>
-          </section>
+          <motion.p {...fadeUp} className="mt-4 text-sm text-white/70">
+            Artista Responsable: Camila Rojas Contardo
+          </motion.p>
         </div>
-      </main>
+      </section>
+
+      {/* LEAD — párrafo 1 + párrafo 2 (literal) */}
+      <section className="container mx-auto max-w-4xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+        <motion.blockquote
+          {...fadeUp}
+          className="font-editorial mb-10 text-3xl leading-tight text-foreground sm:text-4xl lg:text-5xl"
+        >
+          “¿Cómo se crea cuando el tiempo está tomado por el cuidado?”
+        </motion.blockquote>
+        <motion.div
+          {...fadeUp}
+          className="space-y-5 text-lg leading-relaxed text-foreground/80"
+        >
+          <p>
+            En un contexto contemporáneo regido por la urgencia y la
+            productividad serializada, conciliar el espacio de trabajo con la
+            atención a otras vidas no es una mera dificultad doméstica:
+            constituye una disputa afectiva, política y territorial sobre el
+            derecho al tiempo y a la propia voz creadora.
+          </p>
+          <p>
+            En el territorio denso de la crianza temprana —marcado por la
+            repetición ineludible de labores esenciales, el pensamiento
+            fragmentado y el deseo postergado del taller— Camila Rojas Contardo
+            no aguarda una tregua ideal, sino que habita y horada las grietas de
+            la rutina cotidiana.
+          </p>
+        </motion.div>
+      </section>
+
+      {/* GÉNESIS — párrafo 3 (literal) */}
+      <section className="bg-muted/40 py-20 sm:py-28">
+        <div className="container mx-auto grid items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
+          <motion.div {...fadeUp} className="relative">
+            <img
+              src="/cuchafora_01.webp"
+              alt="Cuchara tallada en madera"
+              className="aspect-[4/5] w-full rounded-2xl object-cover shadow-xl"
+            />
+          </motion.div>
+          <motion.div {...fadeUp} className="space-y-5">
+            <span className="text-sm font-semibold uppercase tracking-[0.25em] text-brand-red">
+              01 · La génesis
+            </span>
+            <h2 className="font-editorial text-3xl font-semibold text-foreground sm:text-4xl">
+              La cuchara como trinchera
+            </h2>
+            <p className="text-lg leading-relaxed text-foreground/80">
+              La génesis de este cuerpo de obra, surge bajo la agudización del
+              aislamiento pandémico, periodo en que el confinamiento y la
+              precariedad de las redes de apoyo situaron lo doméstico en primer
+              plano. Ante la imposición de lo inmediato, el utensilio cotidiano
+              emergió como trinchera y punto de partida: la cuchara devino
+              entonces en dispositivo de experimentación, un laboratorio
+              portátil que trasladó la práctica artística al centro mismo de la
+              supervivencia doméstica.
+            </p>
+          </motion.div>
+        </div>
+
+        {/* Tríptico tipográfico con fragmentos exactos del párrafo 3 */}
+        <div className="container mx-auto mt-14 grid gap-6 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
+          {[
+            'trinchera y punto de partida',
+            'laboratorio portátil',
+            'dispositivo de experimentación',
+          ].map((frase, index) => (
+            <motion.p
+              key={frase}
+              {...fadeUp}
+              transition={{ ...fadeUp.transition, delay: index * 0.1 }}
+              className="font-editorial border-t border-border pt-5 text-2xl leading-snug text-foreground sm:text-3xl"
+            >
+              {frase}
+            </motion.p>
+          ))}
+        </div>
+      </section>
+
+      {/* TRAYECTORIA — párrafo 4 (literal) */}
+      <section className="bg-brand-purple-dark py-20 text-white sm:py-28">
+        <div className="container mx-auto grid items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
+          <motion.div {...fadeUp} className="space-y-5">
+            <span className="text-sm font-semibold uppercase tracking-[0.25em] text-brand-mustard-light">
+              02 · De la joya al objeto
+            </span>
+            <h2 className="font-editorial text-3xl font-semibold sm:text-4xl">
+              La minuciosidad de la joya, a escala del objeto funcional
+            </h2>
+            <p className="text-lg leading-relaxed text-white/80">
+              Formada inicialmente en la orfebrería y desplazada posteriormente
+              hacia la cerámica y la talla en madera, la artista traslada la
+              minuciosidad de la joya a la escala del objeto funcional. La talla
+              directa y el acabado exhaustivo despojan al utensilio de su
+              anonimato utilitario para dotarlo del carácter de pieza única, de
+              reservorio sensible que custodia la temporalidad pausada del
+              oficio.
+            </p>
+            <p className="text-lg leading-relaxed text-white/80">
+              Cucháforas —neologismo que fusiona indisolublemente cuchara y
+              metáfora— desborda así los márgenes de la artesanía tradicional
+              para proponer un puente entre la memoria de los primeros años de
+              crianza y la necesidad de articular redes de complicidad entre
+              mujeres cuidadoras. Para ello, el proyecto desarrolla una
+              Cartografía Artística Digital donde se destaca el oficio y los
+              procesos creativos de mujeres artesanas/artistas a cargo de
+              espacios de crianza y cuidado, presentes en diversos lugares.
+            </p>
+          </motion.div>
+          <motion.div {...fadeUp}>
+            <img
+              src="/cuchafora_02.webp"
+              alt="Tallado en madera"
+              className="aspect-[4/3] w-full rounded-2xl object-cover shadow-xl"
+            />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* NEOLOGISMO (fragmento exacto del párrafo 4) + CTA */}
+      <section className="bg-gradient-to-br from-brand-mustard-light to-brand-mustard py-20 sm:py-28">
+        <div className="container mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+          <motion.p
+            {...fadeUp}
+            className="font-editorial mb-6 text-2xl text-foreground/80 sm:text-4xl"
+          >
+            cuchara <span className="text-brand-red">+</span> metáfora
+          </motion.p>
+          <motion.h2
+            {...fadeUp}
+            className="font-editorial mb-8 text-5xl font-bold tracking-tight text-foreground sm:text-7xl lg:text-8xl"
+          >
+            CUCHÁFORAS
+          </motion.h2>
+          <motion.p
+            {...fadeUp}
+            className="font-editorial mx-auto mb-10 max-w-2xl text-xl text-foreground/80 sm:text-2xl"
+          >
+            «neologismo que fusiona indisolublemente cuchara y metáfora»
+          </motion.p>
+          <motion.div {...fadeUp}>
+            <Link
+              to="/creadoras"
+              className="inline-flex items-center gap-2 rounded-full bg-foreground px-8 py-4 font-semibold text-background transition-opacity hover:opacity-90"
+            >
+              Explorar la Cartografía →
+            </Link>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* 365 — párrafo 5 (literal) */}
+      <section className="overflow-hidden bg-background py-20 sm:py-28">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            {...fadeUp}
+            className="grid items-center gap-10 lg:grid-cols-[auto,1fr]"
+          >
+            <div className="font-editorial text-[8rem] font-bold leading-none text-brand-red/90 sm:text-[12rem]">
+              365
+            </div>
+            <div className="max-w-2xl">
+              <h2 className="font-editorial mb-4 text-3xl font-semibold text-foreground sm:text-4xl">
+                Rehuir la lógica del rendimiento
+              </h2>
+              <p className="text-lg leading-relaxed text-foreground/80">
+                El proyecto rehúye la lógica del rendimiento. Concebido en su
+                origen bajo el imperativo de tallar 365 piezas —una por cada día
+                del año consagrado al cuidado—, el proceso debió confrontar la
+                resistencia física de la madera y las exigencias corporales de
+                la herramienta manual sin mediación mecánica. Esta restricción
+                material operó como un punto de inflexión conceptual y material:
+                tensionar el mandato de justificar la labor creadora mediante
+                cuotas cuantificables. Lejos de la acumulación numérica, el
+                valor de la propuesta radica en la reivindicación del ritmo
+                vital, la escucha del cuerpo y la dignidad del descanso como
+                actos de resistencia frente a la pulsión productivista.
+              </p>
+            </div>
+          </motion.div>
+
+          <div className="mt-12 overflow-hidden border-y border-border py-4">
+            <motion.div
+              animate={{ x: ['0%', '-50%'] }}
+              transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
+              className="flex gap-8 whitespace-nowrap font-editorial text-2xl text-foreground/30 sm:text-4xl"
+            >
+              <span>
+                ritmo vital · escucha del cuerpo · dignidad del descanso ·{' '}
+              </span>
+              <span>
+                ritmo vital · escucha del cuerpo · dignidad del descanso ·{' '}
+              </span>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* MATERIALIDADES — párrafo 6 + párrafo 7 (literal) */}
+      <section className="bg-muted/40 py-20 sm:py-28">
+        <div className="container mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <motion.div {...fadeUp} className="mb-12 text-center">
+            <span className="text-sm font-semibold uppercase tracking-[0.25em] text-brand-red">
+              03 · Materialidades
+            </span>
+            <h2 className="font-editorial mt-3 text-3xl font-semibold text-foreground sm:text-4xl">
+              De la madera a la cerámica
+            </h2>
+          </motion.div>
+
+          <motion.p
+            {...fadeUp}
+            className="mx-auto mb-12 max-w-3xl text-center text-lg leading-relaxed text-foreground/80"
+          >
+            Asimismo, el proyecto profundiza en la investigación del oficio
+            artesanal a través de un tránsito sensible de materialidades: el
+            desplazamiento desde la madera hacia la cerámica. Ir de la madera
+            —dura, tenaz y resistente— hacia la cerámica —blanda, plástica y
+            generosa—, articulando piezas intermedias que las hacen dialogar e
+            hibridarse, opera como una elocuente metáfora de la maternidad. Este
+            puente material encarna una experiencia permanentemente desafiada
+            por las expectativas y los límites, tanto en su dimensión física
+            como simbólica, donde la rigidez de la estructura cede ante la
+            maleabilidad del cuidado.
+          </motion.p>
+
+          <div className="grid gap-8 md:grid-cols-2">
+            <motion.div
+              {...fadeUp}
+              className="overflow-hidden rounded-3xl border border-border bg-card"
+            >
+              <img
+                src="/cuchafora_02.webp"
+                alt="Madera tallada y yakisugi"
+                className="aspect-[4/3] w-full object-cover"
+              />
+              <div className="p-8">
+                <h3 className="font-editorial mb-3 text-2xl font-semibold text-foreground">
+                  Madera · Yakisugi
+                </h3>
+                <p className="leading-relaxed text-foreground/80">
+                  Como cierre del proceso, las piezas de madera se someten al
+                  yakisugi, técnica tradicional japonesa de carbonización
+                  superficial. En este gesto, el fuego opera no como elemento
+                  destructor, sino como agente transmutador: sella la madera,
+                  realza la geografía de sus vetas y revela las huellas de su
+                  factura.
+                </p>
+              </div>
+            </motion.div>
+
+            <motion.div
+              {...fadeUp}
+              className="overflow-hidden rounded-3xl border border-border bg-card"
+            >
+              <img
+                src="/cuchafora_03.webp"
+                alt="Cerámica bruñida"
+                className="aspect-[4/3] w-full object-cover"
+              />
+              <div className="p-8">
+                <h3 className="font-editorial mb-3 text-2xl font-semibold text-foreground">
+                  Cerámica · Bruñido
+                </h3>
+                <p className="leading-relaxed text-foreground/80">
+                  Las piezas de cerámica, en tanto, se someten al bruñido,
+                  técnica de pulido precolombino, transformando cada cuchara en
+                  un talismán que abriga los saberes compartidos.
+                </p>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* CIERRE — párrafo 8 (literal) + firma */}
+      <section className="relative overflow-hidden py-24 sm:py-32">
+        <img
+          src="/bg_mapa_zoom_1.webp"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover opacity-20"
+        />
+        <div className="absolute inset-0 bg-background/80" />
+        <div className="relative container mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+          <motion.blockquote
+            {...fadeUp}
+            className="font-editorial text-2xl leading-snug text-foreground sm:text-4xl"
+          >
+            “Lejos de presentarse como artefactos inertes, las piezas reunidas
+            en Cucháforas son testimonios materiales de una coexistencia tensa y
+            fecunda entre crianza y creación. Manifiestan que, en la aparente
+            fragilidad del gesto de cuidar, reside también una potencia poética
+            indestructible.”
+          </motion.blockquote>
+          <motion.p
+            {...fadeUp}
+            className="mt-8 text-sm font-semibold uppercase tracking-[0.2em] text-foreground/60"
+          >
+            Isabel Zambelli M. — Curadora
+          </motion.p>
+        </div>
+      </section>
+
       <Footer />
     </div>
   );

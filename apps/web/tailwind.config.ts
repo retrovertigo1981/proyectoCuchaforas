@@ -17,6 +17,7 @@ export default {
       fontFamily: {
         display: ['Quicksand', 'sans-serif'],
         body: ['Quicksand', 'sans-serif'],
+        editorial: ['Lora', 'serif'],
       },
       colors: {
         border: "hsl(var(--border))",
