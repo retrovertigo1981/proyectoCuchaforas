@@ -45,9 +45,13 @@ export default function Proyecto() {
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/20" />
-        {/* Degradado superior derecho para que el menú blanco se lea sobre el hero */}
+        {/* Degradado radial suave arriba-derecha: legibilidad del menú sin franja */}
         <div
-          className="absolute right-0 top-0 h-32 w-2/3 bg-gradient-to-l from-black/60 via-black/20 to-transparent"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse at top right, rgba(0,0,0,0.55), transparent 55%)',
+          }}
           aria-hidden="true"
         />
         <div className="relative z-10 container mx-auto px-4 pb-16 pt-32 sm:px-6 lg:px-8">

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { useRef, useState, useCallback, useEffect } from 'react';
 import { Howl } from 'howler';
 import { Volume2, VolumeX } from 'lucide-react';
@@ -132,12 +132,16 @@ const Inicio = () => {
         </motion.div>
       </motion.button>
 
-      <div className="absolute inset-0 top-52 flex flex-col">
+      <div className="absolute inset-0 top-44 flex flex-col items-center px-6 sm:top-52">
         <img
           src={cuchafora}
-          alt="cuchaforas logo"
-          className={`${isMobile ? 'w-80' : 'w-1/3'}  mx-auto mb-14 mt-[-10px]`}
+          alt="Logo Cucháforas"
+          className="mx-auto mb-5 w-64 sm:w-80 lg:w-1/3"
         />
+
+        <p className="mb-6 max-w-md text-center font-display text-sm leading-relaxed text-white/80 sm:text-base">
+          Cartografía artística de mujeres que crean y crían en Chile.
+        </p>
 
         <motion.button
           initial={{ opacity: 0, scale: 0.8 }}
@@ -146,12 +150,32 @@ const Inicio = () => {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           onClick={() => navigate('/creadoras')}
-          className="relative group mx-auto"
+          className="relative group"
         >
           <div className="relative flex items-center gap-3 px-8 py-4 w-44 h-44 text-background rounded-full font-display font-bold text-lg shadow-2xl border-2 border-brand-mustard-light hover:bg-brand-mustard-light transition-colors">
             <span>Explorar la Cartografía</span>
           </div>
         </motion.button>
+
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1, duration: 0.6 }}
+          className="mt-6"
+        >
+          <Link
+            to="/proyecto"
+            className="group inline-flex items-center gap-2 font-display text-sm font-semibold uppercase tracking-[0.2em] text-white/75 transition-colors hover:text-white"
+          >
+            Conoce el proyecto
+            <span
+              aria-hidden="true"
+              className="transition-transform group-hover:translate-x-1"
+            >
+              →
+            </span>
+          </Link>
+        </motion.div>
       </div>
     </div>
   );
