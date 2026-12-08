@@ -24,9 +24,9 @@ type ArtesanaApi = {
     disciplina: string;
     historia_y_vivencia: string;
     motivacion_participacion: string;
-    imagen_de_perfil: string;   // URL
-    imagenes_trabajo_1: string; // URL
-    imagenes_trabajo_2: string; // URL
+    imagen_de_perfil: string;   // URL, o "" si no hay imagen
+    imagenes_trabajo_1: string; // URL, o "" si no hay imagen
+    imagenes_trabajo_2: string; // URL, o "" si no hay imagen
   };
 };
 ```

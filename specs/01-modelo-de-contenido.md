@@ -39,14 +39,14 @@ Grupo: `group_cuchaforas_artesana`, ubicación `post_type == artesana`, `show_in
 | Etiqueta | Nombre | Tipo | Obligatorio | Retorno | Notas |
 |---|---|---|---|---|---|
 | Nombre | `post_title` (nativo) | string | Sí | — | Se publica como `title.rendered` |
-| Email | `email` | email | Sí | string | — |
-| Región | `region` | text | Sí | string | Texto libre (ej. "Región de Aysén"). El frontend la agrupa en Norte/Central/Sur/Insular/Internacional |
+| Email | `email` | email | No | string | Opcional; se usa para contacto |
+| Región | `region` | text | No | string | Texto libre (ej. "Región de Aysén"). El frontend la agrupa en Norte/Central/Sur/Insular/Internacional |
 | Comuna | `comuna` | text | No | string | — |
 | Teléfono | `telefono` | text | No | string | Se conserva aunque hoy no se muestre |
-| Disciplina | `disciplina` | text | Sí | string | Texto libre (ej. "Textil"). El frontend arma la lista de filtros dinámicamente |
+| Disciplina | `disciplina` | text | No | string | Texto libre (ej. "Textil"). El frontend arma la lista de filtros dinámicamente |
 | Historia y vivencia | `historia_y_vivencia` | textarea | No | string | Se usa como biografía |
 | Motivación de participación | `motivacion_participacion` | textarea | No | string | Respaldo de biografía si falta la anterior |
-| Imagen de perfil | `imagen_de_perfil` | image | Sí | `return_format: id` | El serializador la convierte a URL |
+| Imagen de perfil | `imagen_de_perfil` | image | No | `return_format: id` | El serializador la convierte a URL; si falta, se muestra la inicial |
 | Imagen de trabajo 1 | `imagenes_trabajo_1` | image | No | `return_format: id` | — |
 | Imagen de trabajo 2 | `imagenes_trabajo_2` | image | No | `return_format: id` | — |
 
@@ -58,9 +58,11 @@ Grupo: `group_cuchaforas_artesana`, ubicación `post_type == artesana`, `show_in
 
 ### 3.2 Reglas de publicación
 
-- No se bloquea el borrador; al publicar se avisa si falta `imagen_de_perfil`, `disciplina` o `region`.
+- Ningún campo editorial es obligatorio: se puede guardar un borrador y publicar una ficha incompleta. Solo el título nativo (`post_title`) es necesario para que el frontend muestre la artesana.
 - El frontend descarta artesanas sin `acf` o sin título (`filter(a => a.acf && a.title.rendered)`).
-- Si falta `imagen_de_perfil`, la galería muestra la inicial del nombre como respaldo. No rompe el sitio.
+- Si falta `imagen_de_perfil`, la galería y el detalle muestran la inicial del nombre como respaldo. No rompe el sitio.
+- Si falta `region`, la ficha no se asigna a una región y se omite la etiqueta en la tarjeta.
+- Si falta `disciplina`, no aparece en el selector de filtros ni en la tarjeta.
 - El contenido (`post_content`) no se usa en el frontend; se conserva para notas internas.
 
 ---
@@ -74,7 +76,7 @@ Grupo: `group_cuchaforas_artesana`, ubicación `post_type == artesana`, `show_in
 | `id` | `id` (convertido a string) |
 | `nombre` | `title.rendered` |
 | `disciplina` | `acf.disciplina` |
-| `region` | `mapRegionFromApi(acf.region)` → Norte/Central/Sur/Insular/Internacional |
+| `region` | `mapRegionFromApi(acf.region)` → Norte/Central/Sur/Insular/Internacional, o `null` si falta |
 | `biografia` | `acf.historia_y_vivencia \|\| acf.motivacion_participacion \|\| ''` |
 | `imagenUrl` | `acf.imagen_de_perfil` (URL) |
 | `imagenesTrabajo` | `[acf.imagenes_trabajo_1, acf.imagenes_trabajo_2].filter(Boolean)` |

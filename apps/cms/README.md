@@ -93,6 +93,7 @@ envuelve en `{ data, meta }` y las imágenes salen como URL (`acf.imagen_de_perf
   `historia_y_vivencia`, `motivacion_participacion`, `imagen_de_perfil`,
   `imagenes_trabajo_1`, `imagenes_trabajo_2`.
 - `region` y `disciplina` son texto libre; el frontend agrupa y filtra.
+- Ningún campo editorial es obligatorio: se puede guardar un borrador y publicar una ficha sin imágenes, región, disciplina ni email. Solo el título es necesario para que aparezca en el frontend.
 - La **posición en la constelación no se administra**: el frontend la deriva del `id`.
 
 ## Constantes (`wp-config.php`, nunca en el repo)

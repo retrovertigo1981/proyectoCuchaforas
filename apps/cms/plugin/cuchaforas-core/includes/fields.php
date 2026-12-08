@@ -50,6 +50,10 @@ function cuchaforas_register_field_groups() {
 /**
  * Grupo de la artesana: datos de contacto, historia e imágenes.
  *
+ * Ningún campo editorial es obligatorio: el flujo permite guardar borradores y
+ * publicar fichas incompletas. Solo el título nativo (`post_title`) es
+ * necesario para que la ficha aparezca en el frontend.
+ *
  * Las imágenes se guardan como ID del adjunto (`return_format: id`). El
  * serializador de la Fase 3 las convierte a URL para conservar la forma que
  * ya consume el frontend (`acf.imagen_de_perfil` como string).
@@ -70,16 +74,16 @@ function cuchaforas_register_artesana_fields() {
 					'label'        => __( 'Email', 'cuchaforas-core' ),
 					'name'         => 'email',
 					'type'         => 'email',
-					'required'     => 1,
-					'instructions' => __( 'Correo de contacto de la artesana.', 'cuchaforas-core' ),
+					'required'     => 0,
+					'instructions' => __( 'Opcional. Correo de contacto de la artesana.', 'cuchaforas-core' ),
 				),
 				array(
 					'key'          => 'field_cuchaforas_region',
 					'label'        => __( 'Región', 'cuchaforas-core' ),
 					'name'         => 'region',
 					'type'         => 'text',
-					'required'     => 1,
-					'instructions' => __( 'Texto libre, por ejemplo "Región de La Araucanía". El frontend la agrupa en Norte/Central/Sur/Insular/Internacional.', 'cuchaforas-core' ),
+					'required'     => 0,
+					'instructions' => __( 'Opcional. Texto libre, por ejemplo "Región de La Araucanía". El frontend la agrupa en Norte/Central/Sur/Insular/Internacional.', 'cuchaforas-core' ),
 				),
 				array(
 					'key'   => 'field_cuchaforas_comuna',
@@ -98,8 +102,8 @@ function cuchaforas_register_artesana_fields() {
 					'label'        => __( 'Disciplina', 'cuchaforas-core' ),
 					'name'         => 'disciplina',
 					'type'         => 'text',
-					'required'     => 1,
-					'instructions' => __( 'Texto libre, por ejemplo "Textil", "Cerámica" o "Madera". El frontend arma la lista de filtros.', 'cuchaforas-core' ),
+					'required'     => 0,
+					'instructions' => __( 'Opcional. Texto libre, por ejemplo "Textil", "Cerámica" o "Madera". El frontend arma la lista de filtros.', 'cuchaforas-core' ),
 				),
 				array(
 					'key'   => 'field_cuchaforas_tab_historia',
@@ -131,11 +135,11 @@ function cuchaforas_register_artesana_fields() {
 					'label'         => __( 'Imagen de perfil', 'cuchaforas-core' ),
 					'name'          => 'imagen_de_perfil',
 					'type'          => 'image',
-					'required'      => 1,
+					'required'      => 0,
 					'return_format' => 'id',
 					'preview_size'  => 'medium',
 					'mime_types'    => 'jpg,jpeg,png,webp',
-					'instructions'  => __( 'Retrato de la artesana. Obligatoria para publicar.', 'cuchaforas-core' ),
+					'instructions'  => __( 'Opcional. Retrato de la artesana. Si falta, el frontend muestra la inicial del nombre.', 'cuchaforas-core' ),
 				),
 				array(
 					'key'           => 'field_cuchaforas_imagenes_trabajo_1',
@@ -145,6 +149,7 @@ function cuchaforas_register_artesana_fields() {
 					'return_format' => 'id',
 					'preview_size'  => 'medium',
 					'mime_types'    => 'jpg,jpeg,png,webp',
+					'instructions'  => __( 'Opcional.', 'cuchaforas-core' ),
 				),
 				array(
 					'key'           => 'field_cuchaforas_imagenes_trabajo_2',
@@ -154,6 +159,7 @@ function cuchaforas_register_artesana_fields() {
 					'return_format' => 'id',
 					'preview_size'  => 'medium',
 					'mime_types'    => 'jpg,jpeg,png,webp',
+					'instructions'  => __( 'Opcional.', 'cuchaforas-core' ),
 				),
 			),
 			'location'              => array(
