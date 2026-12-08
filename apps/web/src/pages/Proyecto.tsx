@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { motion, useScroll, useSpring } from 'framer-motion';
+import { Shapes, Sprout, SwatchBook } from 'lucide-react';
 import { Banner } from '@/components/Banner';
 import { Footer } from '@/components/Footer';
 
@@ -9,6 +10,12 @@ const fadeUp = {
   viewport: { once: true, margin: '-80px' },
   transition: { duration: 0.7, ease: 'easeOut' as const },
 };
+
+const conceptos = [
+  { frase: 'trinchera y punto de partida', Icon: Sprout },
+  { frase: 'laboratorio portátil', Icon: Shapes },
+  { frase: 'dispositivo de experimentación', Icon: SwatchBook },
+];
 
 export default function Proyecto() {
   const { scrollYProgress } = useScroll();
@@ -46,19 +53,19 @@ export default function Proyecto() {
         <div className="relative z-10 container mx-auto px-4 pb-16 pt-32 sm:px-6 lg:px-8">
           <motion.p
             {...fadeUp}
-            className="font-editorial mb-4 text-sm uppercase tracking-[0.3em] text-brand-mustard-light sm:text-base"
+            className="font-display mb-4 text-sm uppercase tracking-[0.3em] text-brand-mustard-light sm:text-base"
           >
             Proyecto Fondart · Ministerio de las Culturas
           </motion.p>
           <motion.h1
             {...fadeUp}
-            className="font-editorial mb-4 text-5xl font-semibold leading-[0.95] text-white sm:text-7xl lg:text-8xl"
+            className="font-display mb-4 text-5xl font-semibold leading-[0.95] text-white sm:text-7xl lg:text-8xl"
           >
             Cucháforas
           </motion.h1>
           <motion.p
             {...fadeUp}
-            className="font-editorial max-w-2xl text-xl text-white/90 sm:text-2xl"
+            className="font-display max-w-2xl text-xl text-white/90 sm:text-2xl"
           >
             Sobre criar y crear en estos tiempos
           </motion.p>
@@ -72,7 +79,7 @@ export default function Proyecto() {
       <section className="container mx-auto max-w-4xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
         <motion.blockquote
           {...fadeUp}
-          className="font-editorial mb-10 text-3xl leading-tight text-foreground sm:text-4xl lg:text-5xl"
+          className="font-display mb-10 text-3xl leading-tight text-foreground sm:text-4xl lg:text-5xl"
         >
           “¿Cómo se crea cuando el tiempo está tomado por el cuidado?”
         </motion.blockquote>
@@ -111,7 +118,7 @@ export default function Proyecto() {
             <span className="text-sm font-semibold uppercase tracking-[0.25em] text-brand-red">
               01 · La génesis
             </span>
-            <h2 className="font-editorial text-3xl font-semibold text-foreground sm:text-4xl">
+            <h2 className="font-display text-3xl font-semibold text-foreground sm:text-4xl">
               La cuchara como trinchera
             </h2>
             <p className="text-lg leading-relaxed text-foreground/80">
@@ -128,21 +135,31 @@ export default function Proyecto() {
         </div>
 
         {/* Tríptico tipográfico con fragmentos exactos del párrafo 3 */}
-        <div className="container mx-auto mt-14 grid gap-6 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
-          {[
-            'trinchera y punto de partida',
-            'laboratorio portátil',
-            'dispositivo de experimentación',
-          ].map((frase, index) => (
-            <motion.p
-              key={frase}
-              {...fadeUp}
-              transition={{ ...fadeUp.transition, delay: index * 0.1 }}
-              className="font-editorial border-t border-border pt-5 text-2xl leading-snug text-foreground sm:text-3xl"
-            >
-              {frase}
-            </motion.p>
-          ))}
+        <div className="container mx-auto mt-14 grid gap-10 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
+          {conceptos.map((concepto, index) => {
+            const Icon = concepto.Icon;
+            return (
+              <motion.div
+                key={concepto.frase}
+                {...fadeUp}
+                transition={{ ...fadeUp.transition, delay: index * 0.1 }}
+                className="group flex flex-col items-center text-center"
+              >
+                <Icon
+                  className="h-7 w-7 text-brand-red transition-colors group-hover:text-brand-mustard sm:h-8 sm:w-8"
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
+                <span
+                  className="mt-4 h-px w-12 bg-border"
+                  aria-hidden="true"
+                />
+                <p className="mt-4 font-display text-2xl leading-snug text-foreground sm:text-3xl">
+                  {concepto.frase}
+                </p>
+              </motion.div>
+            );
+          })}
         </div>
       </section>
 
@@ -153,7 +170,7 @@ export default function Proyecto() {
             <span className="text-sm font-semibold uppercase tracking-[0.25em] text-brand-mustard-light">
               02 · De la joya al objeto
             </span>
-            <h2 className="font-editorial text-3xl font-semibold sm:text-4xl">
+            <h2 className="font-display text-3xl font-semibold sm:text-4xl">
               La minuciosidad de la joya, a escala del objeto funcional
             </h2>
             <p className="text-lg leading-relaxed text-white/80">
@@ -191,19 +208,19 @@ export default function Proyecto() {
         <div className="container mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <motion.p
             {...fadeUp}
-            className="font-editorial mb-6 text-2xl text-foreground/80 sm:text-4xl"
+            className="font-display mb-6 text-2xl text-foreground/80 sm:text-4xl"
           >
             cuchara <span className="text-brand-red">+</span> metáfora
           </motion.p>
           <motion.h2
             {...fadeUp}
-            className="font-editorial mb-8 text-5xl font-bold tracking-tight text-foreground sm:text-7xl lg:text-8xl"
+            className="font-display mb-8 text-5xl font-bold tracking-tight text-foreground sm:text-7xl lg:text-8xl"
           >
             CUCHÁFORAS
           </motion.h2>
           <motion.p
             {...fadeUp}
-            className="font-editorial mx-auto mb-10 max-w-2xl text-xl text-foreground/80 sm:text-2xl"
+            className="font-display mx-auto mb-10 max-w-2xl text-xl text-foreground/80 sm:text-2xl"
           >
             «neologismo que fusiona indisolublemente cuchara y metáfora»
           </motion.p>
@@ -225,11 +242,11 @@ export default function Proyecto() {
             {...fadeUp}
             className="grid items-center gap-10 lg:grid-cols-[auto,1fr]"
           >
-            <div className="font-editorial text-[8rem] font-bold leading-none text-brand-red/90 sm:text-[12rem]">
+            <div className="font-display text-[8rem] font-bold leading-none text-brand-red/90 sm:text-[12rem]">
               365
             </div>
             <div className="max-w-2xl">
-              <h2 className="font-editorial mb-4 text-3xl font-semibold text-foreground sm:text-4xl">
+              <h2 className="font-display mb-4 text-3xl font-semibold text-foreground sm:text-4xl">
                 Rehuir la lógica del rendimiento
               </h2>
               <p className="text-lg leading-relaxed text-foreground/80">
@@ -252,7 +269,7 @@ export default function Proyecto() {
             <motion.div
               animate={{ x: ['0%', '-50%'] }}
               transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
-              className="flex gap-8 whitespace-nowrap font-editorial text-2xl text-foreground/30 sm:text-4xl"
+              className="flex gap-8 whitespace-nowrap font-display text-2xl text-foreground/30 sm:text-4xl"
             >
               <span>
                 ritmo vital · escucha del cuerpo · dignidad del descanso ·{' '}
@@ -272,7 +289,7 @@ export default function Proyecto() {
             <span className="text-sm font-semibold uppercase tracking-[0.25em] text-brand-red">
               03 · Materialidades
             </span>
-            <h2 className="font-editorial mt-3 text-3xl font-semibold text-foreground sm:text-4xl">
+            <h2 className="font-display mt-3 text-3xl font-semibold text-foreground sm:text-4xl">
               De la madera a la cerámica
             </h2>
           </motion.div>
@@ -304,7 +321,7 @@ export default function Proyecto() {
                 className="aspect-[4/3] w-full object-cover"
               />
               <div className="p-8">
-                <h3 className="font-editorial mb-3 text-2xl font-semibold text-foreground">
+                <h3 className="font-display mb-3 text-2xl font-semibold text-foreground">
                   Madera · Yakisugi
                 </h3>
                 <p className="leading-relaxed text-foreground/80">
@@ -328,7 +345,7 @@ export default function Proyecto() {
                 className="aspect-[4/3] w-full object-cover"
               />
               <div className="p-8">
-                <h3 className="font-editorial mb-3 text-2xl font-semibold text-foreground">
+                <h3 className="font-display mb-3 text-2xl font-semibold text-foreground">
                   Cerámica · Bruñido
                 </h3>
                 <p className="leading-relaxed text-foreground/80">
@@ -354,7 +371,7 @@ export default function Proyecto() {
         <div className="relative container mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
           <motion.blockquote
             {...fadeUp}
-            className="font-editorial text-2xl leading-snug text-foreground sm:text-4xl"
+            className="font-display text-2xl leading-snug text-foreground sm:text-4xl"
           >
             “Lejos de presentarse como artefactos inertes, las piezas reunidas
             en Cucháforas son testimonios materiales de una coexistencia tensa y

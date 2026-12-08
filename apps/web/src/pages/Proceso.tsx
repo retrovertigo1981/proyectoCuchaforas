@@ -139,7 +139,7 @@ export default function Proceso() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-editorial mt-3 text-4xl font-semibold text-foreground sm:text-6xl"
+            className="font-display mt-3 text-4xl font-semibold text-foreground sm:text-6xl"
           >
             Cinco momentos del taller
           </motion.h1>
@@ -182,7 +182,7 @@ export default function Proceso() {
                       bloque.type === 'quote' ? (
                         <blockquote
                           key={index}
-                          className="font-editorial border-l-4 border-brand-red pl-4 text-xl italic leading-relaxed text-foreground/90 sm:text-2xl"
+                          className="font-display border-l-4 border-brand-red pl-4 text-xl italic leading-relaxed text-foreground/90 sm:text-2xl"
                         >
                           {bloque.text}
                         </blockquote>
@@ -221,7 +221,7 @@ export default function Proceso() {
         <section className="container mx-auto max-w-3xl px-4 py-24 text-center sm:px-6 lg:px-8">
           <motion.blockquote
             {...fadeUp}
-            className="font-editorial text-2xl leading-snug text-foreground sm:text-4xl"
+            className="font-display text-2xl leading-snug text-foreground sm:text-4xl"
           >
             “Para mí, este último acto artesanal es la gran metáfora.”
           </motion.blockquote>

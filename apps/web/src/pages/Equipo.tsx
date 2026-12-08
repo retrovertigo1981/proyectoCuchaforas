@@ -2,142 +2,209 @@ import { motion } from 'framer-motion';
 import { Banner } from '@/components/Banner';
 import { Footer } from '@/components/Footer';
 
-const equipo = [
+const fadeUp = {
+  initial: { opacity: 0, y: 28 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: '-80px' },
+  transition: { duration: 0.7, ease: 'easeOut' as const },
+};
+
+type Integrante = {
+  folio: string;
+  name: string;
+  area: string;
+  detail?: string;
+  /** Ruta de la foto. Si falta, se muestra el placeholder con iniciales. */
+  photo?: string;
+};
+
+const lead: Integrante = {
+  folio: '01',
+  name: 'Camila Rojas Contardo',
+  area: 'Dirección y arte',
+  detail: 'Responsable del proyecto · Artesana · Dirección de Arte',
+};
+
+const equipo: Integrante[] = [
   {
-    id: 1,
-    nombre: 'Camila Rojas Contardo',
-    rol: 'Responsable del proyecto, Artesana, Dirección de Arte',
-    bio: '',
-    inicial: 'C',
+    folio: '02',
+    name: 'Isabel Margarita Zambelli Matta',
+    area: 'Curaduría',
+    detail:
+      'Curaduría de la obra y relato de la Cartografía Artística Digital',
   },
   {
-    id: 2,
-    nombre: 'Isabel Margarita Zambelli Matta',
-    rol: 'Curaduría de la obra y relato de Cartografía Artística Digital',
-    bio: '',
-    inicial: 'I',
+    folio: '03',
+    name: 'Camila Moraga',
+    area: 'Diseño y comunicación',
+    detail:
+      'Calisma · Diseño imagen y piezas gráficas, Cartografía Artística Digital y comunicaciones',
   },
   {
-    id: 3,
-    nombre: 'Camila Moraga y Natalia Lozano',
-    rol: 'Calisma: Diseño imagen y piezas gráficas, Cartografía Artística Digital y comunicaciones',
-    bio: '',
-    inicial: 'C',
+    folio: '04',
+    name: 'Natalia Lozano',
+    area: 'Diseño y comunicación',
+    detail:
+      'Calisma · Diseño imagen y piezas gráficas, Cartografía Artística Digital y comunicaciones',
   },
   {
-    id: 4,
-    nombre: 'Alfredo Méndez',
-    rol: 'Fotografía',
-    bio: '',
-    inicial: 'A',
+    folio: '05',
+    name: 'Alfredo Méndez',
+    area: 'Fotografía',
   },
   {
-    id: 5,
-    nombre: 'Alex Daniel Barril Saldivia',
-    rol: 'Gestor de participación y comunicaciones',
-    bio: '',
-    inicial: 'A',
+    folio: '06',
+    name: 'Alex Daniel Barril Saldivia',
+    area: 'Gestión y participación',
+    detail: 'Gestor de participación y comunicaciones',
   },
   {
-    id: 6,
-    nombre: 'Alejandro Cofré',
-    rol: 'Desarrollo web y soporte técnico',
-    bio: '',
-    inicial: 'A',
+    folio: '07',
+    name: 'Alejandro Cofré',
+    area: 'Desarrollo web y soporte',
   },
   {
-    id: 7,
-    nombre: 'Sebastián Peña',
-    rol: 'Desarrollo web y soporte técnico',
-    bio: '',
-    inicial: 'SP',
+    folio: '08',
+    name: 'Sebastián Peña',
+    area: 'Desarrollo web y soporte',
   },
 ];
 
+const getInitials = (name: string): string =>
+  name
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join('')
+    .toUpperCase();
+
+const Retrato = ({ integrante }: { integrante: Integrante }) => (
+  <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-border bg-muted">
+    {integrante.photo ? (
+      <img
+        src={integrante.photo}
+        alt={integrante.name}
+        className="h-full w-full object-cover"
+      />
+    ) : (
+      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-brand-purple-medium/30 to-brand-mustard/20">
+        <span className="font-display text-5xl font-bold text-foreground/25 sm:text-6xl">
+          {getInitials(integrante.name)}
+        </span>
+      </div>
+    )}
+    <span className="absolute left-3 top-3 rounded-full bg-background/80 px-2 py-0.5 text-[10px] font-semibold tracking-widest text-foreground/60 backdrop-blur-sm">
+      {integrante.folio}
+    </span>
+  </div>
+);
+
+const IntegranteCard = ({
+  integrante,
+  featured = false,
+  index = 0,
+}: {
+  integrante: Integrante;
+  featured?: boolean;
+  index?: number;
+}) => (
+  <motion.article
+    {...fadeUp}
+    transition={{ ...fadeUp.transition, delay: index * 0.05 }}
+  >
+    <Retrato integrante={integrante} />
+    <h3
+      className={`font-display mt-4 font-semibold text-foreground ${
+        featured ? 'text-3xl sm:text-4xl' : 'text-xl sm:text-2xl'
+      }`}
+    >
+      {integrante.name}
+    </h3>
+    <p className="mt-1 text-xs font-semibold uppercase tracking-[0.2em] text-brand-red">
+      {integrante.area}
+    </p>
+    {integrante.detail ? (
+      <p
+        className={`mt-2 leading-relaxed text-foreground/70 ${
+          featured ? 'text-base' : 'text-sm'
+        }`}
+      >
+        {integrante.detail}
+      </p>
+    ) : null}
+  </motion.article>
+);
+
 export default function Equipo() {
   return (
-    <div className="min-h-screen bg-brand-purple-medium">
+    <div className="min-h-screen bg-background">
       <Banner />
-      <main id="main-content" className="pt-20 sm:pt-24">
-        {/* Hero */}
-        <section className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 text-center">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="flex justify-center items-center gap-5 text-4xl sm:text-5xl lg:text-6xl font-display font-bold text-white mb-6"
-          >
-            <div className="w-9 h-9 bg-white rounded-full"></div>
-            Quiénes Somos
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg sm:text-xl text-white max-w-3xl mx-auto"
-          >
-            Un equipo interdisciplinario unido por la pasión de tejer redes y
-            honrar historias
-          </motion.p>
+      <main id="main-content">
+        {/* Portada */}
+        <section className="container mx-auto px-4 pb-16 pt-28 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <motion.span
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                className="text-sm font-semibold uppercase tracking-[0.3em] text-brand-red"
+              >
+                Quiénes somos
+              </motion.span>
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.1 }}
+                className="font-display mt-3 text-4xl font-semibold text-foreground sm:text-6xl"
+              >
+                Un equipo interdisciplinario
+              </motion.h1>
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="mt-4 max-w-xl text-lg text-foreground/70"
+              >
+                Unido por la pasión de tejer redes y honrar historias.
+              </motion.p>
+            </div>
+            <IntegranteCard integrante={lead} featured />
+          </div>
         </section>
 
-        {/* Team grid */}
-        <section className="container mx-auto px-4 sm:px-6 lg:px-8 pb-20">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
-            {equipo.map((miembro, index) => (
-              <motion.div
-                key={miembro.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="group"
+        {/* Spread del equipo */}
+        <section className="container mx-auto px-4 pb-24 sm:px-6 lg:px-8">
+          <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {equipo.map((integrante, index) => (
+              <div
+                key={integrante.name}
+                className={
+                  index % 3 === 1
+                    ? 'lg:mt-12'
+                    : index % 3 === 2
+                      ? 'lg:mt-6'
+                      : ''
+                }
               >
-                <div className="flex flex-col items-center text-center">
-                  {/* Portrait */}
-                  <div className="mb-6 relative">
-                    <div className="w-40 h-40 sm:w-48 sm:h-48 rounded-full bg-gradient-to-br from-primary via-accent to-secondary flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
-                      <span className="text-5xl sm:text-6xl font-display font-bold text-white">
-                        {miembro.inicial}
-                      </span>
-                    </div>
-                    {/* Decorative circle */}
-                    <div className="absolute -inset-2 rounded-full border-2 border-primary/20 group-hover:border-primary/40 transition-colors" />
-                  </div>
-
-                  {/* Info */}
-                  <h3 className="text-xl sm:text-2xl font-display font-bold text-white mb-2">
-                    {miembro.nombre}
-                  </h3>
-                  <p className="text-base sm:text-lg text-black/60 font-medium mb-3">
-                    {miembro.rol}
-                  </p>
-                  <p className="text-sm sm:text-base text-black/50 leading-relaxed max-w-xs">
-                    {miembro.bio}
-                  </p>
-                </div>
-              </motion.div>
+                <IntegranteCard integrante={integrante} index={index} />
+              </div>
             ))}
           </div>
         </section>
 
-        {/* Collaboration section */}
-        <section className="bg-brand-purple-medium py-16 sm:py-20">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="max-w-3xl mx-auto text-center"
-            >
-              <p className="text-base sm:text-lg text-black/60 leading-relaxed mb-8">
-                Proyecto Financiado por el Fondo Nacional de Desarrollo Cultural
-                y las Artes, ámbito nacional de financiamiento, Convocatoria
-                2025, del Ministerio de las Culturas, las Artes y el Patrimonio.
-                Gobierno de Chile
-              </p>
-            </motion.div>
+        {/* Crédito institucional */}
+        <section className="bg-brand-purple-dark py-16 text-white sm:py-20">
+          <div className="container mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-brand-mustard-light">
+              Proyecto financiado por
+            </p>
+            <p className="mt-3 text-base leading-relaxed text-white/80 sm:text-lg">
+              Fondo Nacional de Desarrollo Cultural y las Artes, ámbito nacional
+              de financiamiento, Convocatoria 2025, del Ministerio de las
+              Culturas, las Artes y el Patrimonio. Gobierno de Chile.
+            </p>
           </div>
         </section>
       </main>
