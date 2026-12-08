@@ -1,8 +1,10 @@
+export type Region = 'Norte' | 'Central' | 'Sur' | 'Insular' | 'Internacional';
+
 export interface Artesana {
   id: string;
   nombre: string;
   disciplina: string;
-  region: 'Norte' | 'Central' | 'Sur' | 'Insular' | 'Internacional';
+  region: Region | null;
   biografia: string;
   imagenUrl?: string;
   imagenesTrabajo?: string[]; // Imágenes de trabajo (opcional)
@@ -13,7 +15,13 @@ export interface Artesana {
   };
 }
 // export const disciplinas = ['Cerámica', 'Textil', 'Madera', 'Cestería', 'Orfebrería', 'Tejido'] as const;
-export const regiones = ['Norte', 'Central', 'Sur', 'Insular', 'Internacional'] as const;
+export const regiones: Region[] = [
+  'Norte',
+  'Central',
+  'Sur',
+  'Insular',
+  'Internacional',
+];
 
 // export const artesanas: Artesana[] = [
 //   {

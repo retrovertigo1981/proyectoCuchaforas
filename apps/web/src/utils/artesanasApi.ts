@@ -4,7 +4,11 @@ import { apiUrl } from '@/lib/api';
 import { createSeededRandom, hashString } from '@/lib/deterministic';
 
 const mapRegionFromApi = (apiRegion: string): BasicArtesanaType['region'] => {
-  const region = apiRegion.toLowerCase();
+  const region = (apiRegion || '').toLowerCase();
+
+  if (!region.trim()) {
+    return null;
+  }
 
   if (
     region.includes('arica') ||

@@ -576,7 +576,9 @@ export default function ConstellationMapImproved({
           }}
         >
           <div className="font-semibold whitespace-nowrap">{hoveredArtesana.nombre}</div>
-          <div className="text-xs text-gray-300 whitespace-nowrap">{hoveredArtesana.disciplina}</div>
+          {hoveredArtesana.disciplina && (
+            <div className="text-xs text-gray-300 whitespace-nowrap">{hoveredArtesana.disciplina}</div>
+          )}
         </div>
       )}
 

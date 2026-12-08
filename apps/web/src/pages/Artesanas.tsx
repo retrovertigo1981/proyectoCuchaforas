@@ -249,12 +249,16 @@ export default function Artesanas() {
                           <h3 className="font-display font-semibold text-lg text-foreground mb-1">
                             {artesana.nombre}
                           </h3>
-                          <p className="text-sm text-primary font-medium mb-2">
-                            {artesana.disciplina}
-                          </p>
-                          <p className="text-xs text-muted-foreground">
-                            Región {artesana.region}
-                          </p>
+                          {artesana.disciplina && (
+                            <p className="text-sm text-primary font-medium mb-2">
+                              {artesana.disciplina}
+                            </p>
+                          )}
+                          {artesana.region && (
+                            <p className="text-xs text-muted-foreground">
+                              Región {artesana.region}
+                            </p>
+                          )}
                         </div>
                       </div>
                     </motion.div>

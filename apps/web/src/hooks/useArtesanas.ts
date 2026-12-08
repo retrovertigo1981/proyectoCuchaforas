@@ -38,7 +38,9 @@ export const useArtesanas = (): UseArtesanasReturn => {
   }, [artesanas]);
 
   const disciplinas = useMemo(() => {
-    const set = new Set(artesanas.map(a => a.disciplina));
+    const set = new Set(
+      artesanas.map((a) => a.disciplina).filter((d) => d.trim() !== '')
+    );
     return Array.from(set).sort();
   }, [artesanas]);
 

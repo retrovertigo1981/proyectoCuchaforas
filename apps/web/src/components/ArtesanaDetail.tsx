@@ -119,9 +119,11 @@ export const ArtesanaDetail = ({ artesanaId, onBack }: ArtesanaDetailProps) => {
                 <h1 className="text-lg sm:text-xl font-display font-bold">
                   {artesanaData.nombre}
                 </h1>
-                <p className="text-sm text-muted-foreground">
-                  {artesanaData.disciplina}
-                </p>
+                {artesanaData.disciplina && (
+                  <p className="text-sm text-muted-foreground">
+                    {artesanaData.disciplina}
+                  </p>
+                )}
               </div>
               <div className="w-20" /> {/* Spacer for centering */}
             </div>
@@ -158,10 +160,12 @@ export const ArtesanaDetail = ({ artesanaId, onBack }: ArtesanaDetailProps) => {
                   </h2>
 
                   <div className="space-y-2 text-sm text-muted-foreground">
-                    <div className="flex items-center justify-center gap-2">
-                      <MapPin className="w-4 h-4" />
-                      <span>{artesanaData.region}</span>
-                    </div>
+                    {artesanaData.region && (
+                      <div className="flex items-center justify-center gap-2">
+                        <MapPin className="w-4 h-4" />
+                        <span>{artesanaData.region}</span>
+                      </div>
+                    )}
 
                     {artesanaData.comuna && (
                       <div className="flex items-center justify-center gap-2">

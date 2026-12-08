@@ -188,6 +188,30 @@ describe('useArtesanas', () => {
     expect(result.current.disciplinas).toEqual(['Cerámica', 'Textil']);
   });
 
+  it('should exclude empty disciplinas from filters', async () => {
+    mockFetchArtesanasFromApi.mockResolvedValue([
+      ...mockArtesanas,
+      {
+        id: '4',
+        nombre: 'Sin disciplina',
+        disciplina: '',
+        region: null,
+        biografia: '',
+        posicion: { x: 70, y: 80 },
+      },
+    ]);
+
+    const { result } = renderHook(() => useArtesanas(), {
+      wrapper: createWrapper(),
+    });
+
+    await waitFor(() => {
+      expect(result.current.loading).toBe(false);
+    });
+
+    expect(result.current.disciplinas).toEqual(['Cerámica', 'Textil']);
+  });
+
   it('should provide refetch function', async () => {
     mockFetchArtesanasFromApi.mockResolvedValue(mockArtesanas);
 

@@ -134,6 +134,28 @@ describe('artesanasApi', () => {
       expect(result.region).toBe('Central');
     });
 
+    it('should return null when region is empty', () => {
+      const apiData: ArtesanaApi = {
+        id: 1,
+        title: { rendered: 'Test' },
+        acf: {
+          email: '',
+          region: '',
+          comuna: '',
+          telefono: '',
+          disciplina: '',
+          historia_y_vivencia: '',
+          motivacion_participacion: '',
+          imagen_de_perfil: '',
+          imagenes_trabajo_1: '',
+          imagenes_trabajo_2: '',
+        },
+      };
+
+      const result = transformArtesanaFromApi(apiData);
+      expect(result.region).toBeNull();
+    });
+
     it('should use motivacion_participacion if historia_y_vivencia is empty', () => {
       const apiData: ArtesanaApi = {
         id: 1,
