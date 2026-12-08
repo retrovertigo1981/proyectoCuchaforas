@@ -5,7 +5,6 @@ import { Banner } from '@/components/Banner';
 import { Footer } from '@/components/Footer';
 import artesanaCuchaforas from '@/assets/img/artesana-cuchaforas.png';
 import cucharasMadera from '@/assets/img/cucharas-madera.png';
-import cucharasMadera2 from '@/assets/img/cucharas-madera-2.png';
 
 const fadeUp = {
   initial: { opacity: 0, y: 28 },
@@ -20,7 +19,16 @@ type Paso = {
   num: string;
   title: string;
   blocks: Bloque[];
-  image: { src: string; alt: string };
+  image: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    /** Proporción para reservar el espacio antes de que cargue la imagen. */
+    ratio: string;
+    /** Ancho acotado para que la imagen no compita con el texto. */
+    frame: string;
+  };
 };
 
 const pasos: Paso[] = [
@@ -37,7 +45,14 @@ const pasos: Paso[] = [
         text: 'Aprendí primero joyería hace más de veinte años, por lo mismo mi hacer está ligado profundamente a la joya como sentido final. Y lo digo desde lo construcción de una pieza, no desde el sentido de la joya como arquetipo último de belleza. Tal vez ahora, estrictamente, no hago joyas, –objetos portables para otros–, pero trabajo mis objetos de cerámica y madera como si lo fueran, porque así aprendí a construir una pieza, entonces sí terminan siendo un objeto único, una joya.',
       },
     ],
-    image: { src: artesanaCuchaforas, alt: 'Mezcla de oficios' },
+    image: {
+      src: artesanaCuchaforas,
+      alt: 'Mezcla de oficios',
+      width: 610,
+      height: 812,
+      ratio: 'aspect-[3/4]',
+      frame: 'max-w-[18rem] sm:max-w-xs',
+    },
   },
   {
     num: '02',
@@ -56,7 +71,14 @@ const pasos: Paso[] = [
         text: 'Mi mano se endurece para guiar la gubia, para sostener el cuchillo. Resto pedacitos a veces ínfimos, lonjas de madera que nadie ve, viruta que cae al piso, restos que sumadas conforman al final una cuchara, un objeto. Es un ejercicio profundamente lento para mí, me aquieto para tallar o tal vez es el tallado el que me aquieta. No puedo apurarme porque me corto, o porque la pieza curiosamente frágil, se rompe. El tallado demanda presencia, o un transe, tal vez.',
       },
     ],
-    image: { src: cucharasMadera, alt: 'Tallado de madera' },
+    image: {
+      src: cucharasMadera,
+      alt: 'Tallado de madera',
+      width: 815,
+      height: 651,
+      ratio: 'aspect-[5/4]',
+      frame: 'max-w-sm sm:max-w-md',
+    },
   },
   {
     num: '03',
@@ -75,7 +97,14 @@ const pasos: Paso[] = [
         text: 'No es la vista la que determina si es una cuchara o no, es la mano, mis dedos me guían.',
       },
     ],
-    image: { src: cucharasMadera2, alt: 'Proceso de creación' },
+    image: {
+      src: '/proceso_creacion.webp',
+      alt: 'Cucharas talladas en madera',
+      width: 1600,
+      height: 1067,
+      ratio: 'aspect-[3/2]',
+      frame: 'max-w-md sm:max-w-lg',
+    },
   },
   {
     num: '04',
@@ -90,7 +119,14 @@ const pasos: Paso[] = [
         text: 'Podría lijar con una máquina, lo sé, pero no es lo mismo, la lija a mano es también una manera de moldear la pieza. Cuando no quedan surcos ni rastro de herramienta alguna, paso a la lija fina. Luego a la más fina y a la más fina.',
       },
     ],
-    image: { src: '/cuchafora_02.webp', alt: 'Lijado manual' },
+    image: {
+      src: '/proceso_lijado.webp',
+      alt: 'Detalle de cucharas de madera',
+      width: 1600,
+      height: 1067,
+      ratio: 'aspect-[3/2]',
+      frame: 'max-w-md sm:max-w-lg',
+    },
   },
   {
     num: '05',
@@ -105,7 +141,14 @@ const pasos: Paso[] = [
         text: 'Con el Yakisugi queda expuesta la veta, la que nos recuerda los años y los caminos de cada una de las mujeres a las que serán entregadas estas cucharas. Pero también es fuego transformador para cada una y es un gesto de protección hacia ellas y sus haceres.',
       },
     ],
-    image: { src: '/cuchafora_03.webp', alt: 'Técnica Yakisugi' },
+    image: {
+      src: '/proceso_yakisugi.webp',
+      alt: 'Cucharas terminadas con la técnica Yakisugi',
+      width: 1600,
+      height: 1067,
+      ratio: 'aspect-[3/2]',
+      frame: 'max-w-md sm:max-w-lg',
+    },
   },
 ];
 
@@ -197,11 +240,17 @@ export default function Proceso() {
                     )}
                   </div>
 
-                  <figure className="mt-6 inline-block rounded-xl border border-border bg-card p-3 shadow-md">
+                  <figure
+                    className={`mt-7 w-full ${paso.image.frame} rounded-xl border border-border bg-card p-3 shadow-md`}
+                  >
                     <img
                       src={paso.image.src}
                       alt={paso.image.alt}
-                      className="h-56 w-auto rounded-lg object-cover sm:h-64"
+                      width={paso.image.width}
+                      height={paso.image.height}
+                      loading="lazy"
+                      decoding="async"
+                      className={`w-full rounded-lg object-cover ${paso.image.ratio}`}
                     />
                   </figure>
                 </motion.article>
