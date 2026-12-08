@@ -14,8 +14,6 @@ type Integrante = {
   name: string;
   area: string;
   detail?: string;
-  /** Ruta de la foto. Si falta, se muestra el placeholder con iniciales. */
-  photo?: string;
 };
 
 const lead: Integrante = {
@@ -70,71 +68,12 @@ const equipo: Integrante[] = [
   },
 ];
 
-const getInitials = (name: string): string =>
-  name
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join('')
-    .toUpperCase();
-
-const Retrato = ({ integrante }: { integrante: Integrante }) => (
-  <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-border bg-muted">
-    {integrante.photo ? (
-      <img
-        src={integrante.photo}
-        alt={integrante.name}
-        className="h-full w-full object-cover"
-      />
-    ) : (
-      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-brand-purple-medium/30 to-brand-mustard/20">
-        <span className="font-display text-5xl font-bold text-foreground/25 sm:text-6xl">
-          {getInitials(integrante.name)}
-        </span>
-      </div>
-    )}
-    <span className="absolute left-3 top-3 rounded-full bg-background/80 px-2 py-0.5 text-[10px] font-semibold tracking-widest text-foreground/60 backdrop-blur-sm">
-      {integrante.folio}
-    </span>
-  </div>
-);
-
-const IntegranteCard = ({
-  integrante,
-  featured = false,
-  index = 0,
-}: {
-  integrante: Integrante;
-  featured?: boolean;
-  index?: number;
-}) => (
-  <motion.article
-    {...fadeUp}
-    transition={{ ...fadeUp.transition, delay: index * 0.05 }}
-  >
-    <Retrato integrante={integrante} />
-    <h3
-      className={`font-display mt-4 font-semibold text-foreground ${
-        featured ? 'text-3xl sm:text-4xl' : 'text-xl sm:text-2xl'
-      }`}
-    >
-      {integrante.name}
-    </h3>
-    <p className="mt-1 text-xs font-semibold uppercase tracking-[0.2em] text-brand-red">
-      {integrante.area}
-    </p>
-    {integrante.detail ? (
-      <p
-        className={`mt-2 leading-relaxed text-foreground/70 ${
-          featured ? 'text-base' : 'text-sm'
-        }`}
-      >
-        {integrante.detail}
-      </p>
-    ) : null}
-  </motion.article>
-);
+const ficha = [
+  { label: 'Proyecto', value: 'Cucháforas' },
+  { label: 'Formato', value: 'Cartografía artística digital' },
+  { label: 'Territorio', value: 'Chile' },
+  { label: 'Financiamiento', value: 'Fondart 2025' },
+];
 
 export default function Equipo() {
   return (
@@ -142,9 +81,9 @@ export default function Equipo() {
       <Banner />
       <main id="main-content">
         {/* Portada */}
-        <section className="container mx-auto px-4 pb-16 pt-28 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <div>
+        <section className="border-b border-border">
+          <div className="container mx-auto grid gap-12 px-4 pb-16 pt-20 sm:px-6 sm:pt-28 lg:grid-cols-12 lg:gap-16 lg:px-8">
+            <div className="lg:col-span-7">
               <motion.span
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -157,7 +96,7 @@ export default function Equipo() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.1 }}
-                className="font-display mt-3 text-4xl font-semibold text-foreground sm:text-6xl"
+                className="font-display mt-4 break-words text-4xl font-semibold leading-[1.02] text-foreground sm:text-6xl lg:text-7xl"
               >
                 Un equipo interdisciplinario
               </motion.h1>
@@ -165,42 +104,132 @@ export default function Equipo() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
-                className="mt-4 max-w-xl text-lg text-foreground/70"
+                className="mt-6 max-w-xl text-lg leading-relaxed text-foreground/70 sm:text-xl"
               >
                 Unido por la pasión de tejer redes y honrar historias.
               </motion.p>
             </div>
-            <IntegranteCard integrante={lead} featured />
+
+            <motion.aside
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="lg:col-span-5 lg:pt-2"
+            >
+              <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-foreground/50">
+                Ficha del proyecto
+              </p>
+              <dl className="mt-4 border-y border-border">
+                {ficha.map((item) => (
+                  <div
+                    key={item.label}
+                    className="flex items-baseline justify-between gap-6 border-b border-border py-3 last:border-b-0"
+                  >
+                    <dt className="text-[11px] uppercase tracking-[0.18em] text-foreground/50">
+                      {item.label}
+                    </dt>
+                    <dd className="text-right text-sm text-foreground/80">
+                      {item.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </motion.aside>
           </div>
         </section>
 
-        {/* Spread del equipo */}
-        <section className="container mx-auto px-4 pb-24 sm:px-6 lg:px-8">
-          <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {equipo.map((integrante, index) => (
-              <div
-                key={integrante.name}
-                className={
-                  index % 3 === 1
-                    ? 'lg:mt-12'
-                    : index % 3 === 2
-                      ? 'lg:mt-6'
-                      : ''
-                }
-              >
-                <IntegranteCard integrante={integrante} index={index} />
+        {/* Dirección */}
+        <section className="border-b border-border bg-muted/30">
+          <div className="container mx-auto px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+            <motion.div
+              {...fadeUp}
+              className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-12"
+            >
+              <div className="lg:col-span-2">
+                <span className="font-display block text-6xl leading-none text-brand-mustard-dark sm:text-7xl">
+                  {lead.folio}
+                </span>
+                <span className="mt-3 block text-[10px] font-semibold uppercase tracking-[0.25em] text-foreground/50">
+                  Dirección
+                </span>
               </div>
-            ))}
+              <div className="lg:col-span-6">
+                <h2 className="font-display text-3xl font-semibold leading-tight text-foreground sm:text-5xl">
+                  {lead.name}
+                </h2>
+                <p className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-brand-red">
+                  {lead.area}
+                </p>
+              </div>
+              <div className="lg:col-span-4">
+                <p className="text-base leading-relaxed text-foreground/70">
+                  {lead.detail}
+                </p>
+              </div>
+            </motion.div>
           </div>
+        </section>
+
+        {/* Índice del equipo */}
+        <section className="container mx-auto px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+          <motion.div
+            {...fadeUp}
+            className="flex items-end justify-between gap-6 border-b border-foreground/20 pb-5"
+          >
+            <h2 className="font-display text-2xl font-semibold text-foreground sm:text-3xl">
+              El equipo
+            </h2>
+            <p className="pb-1 text-[10px] font-semibold uppercase tracking-[0.25em] text-foreground/50">
+              Folios 02—08
+            </p>
+          </motion.div>
+
+          <ol>
+            {equipo.map((integrante, index) => (
+              <motion.li
+                key={integrante.name}
+                {...fadeUp}
+                transition={{ ...fadeUp.transition, delay: index * 0.04 }}
+                className="group border-b border-border"
+              >
+                <div className="grid grid-cols-[2rem_1fr] gap-x-4 gap-y-2 py-7 transition-colors group-hover:bg-muted/30 sm:-mx-4 sm:grid-cols-12 sm:items-baseline sm:gap-6 sm:rounded-sm sm:px-4">
+                  <span className="font-display row-start-1 text-sm font-semibold text-brand-mustard-dark sm:col-span-1">
+                    {integrante.folio}
+                  </span>
+                  <h3 className="font-display col-start-2 row-start-1 text-xl font-semibold text-foreground transition-colors group-hover:text-brand-red sm:col-span-5 sm:text-2xl">
+                    {integrante.name}
+                  </h3>
+                  <p className="col-start-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-red sm:col-span-3">
+                    {integrante.area}
+                  </p>
+                  {integrante.detail ? (
+                    <p className="col-start-2 text-sm leading-relaxed text-foreground/60 sm:col-span-3">
+                      {integrante.detail}
+                    </p>
+                  ) : (
+                    <span
+                      className="hidden sm:col-span-3 sm:block"
+                      aria-hidden="true"
+                    />
+                  )}
+                </div>
+              </motion.li>
+            ))}
+          </ol>
         </section>
 
         {/* Crédito institucional */}
-        <section className="bg-brand-purple-dark py-16 text-white sm:py-20">
-          <div className="container mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
-            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-brand-mustard-light">
-              Proyecto financiado por
-            </p>
-            <p className="mt-3 text-base leading-relaxed text-white/80 sm:text-lg">
+        <section className="bg-brand-purple-dark py-20 text-white sm:py-24">
+          <div className="container mx-auto grid gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-start lg:gap-16 lg:px-8">
+            <div className="lg:col-span-4">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-brand-mustard-light">
+                Proyecto financiado por
+              </p>
+              <p className="font-display mt-4 text-4xl font-semibold sm:text-5xl">
+                Fondart 2025
+              </p>
+            </div>
+            <p className="text-base leading-relaxed text-white/75 lg:col-span-8 lg:pt-1 lg:text-lg">
               Fondo Nacional de Desarrollo Cultural y las Artes, ámbito nacional
               de financiamiento, Convocatoria 2025, del Ministerio de las
               Culturas, las Artes y el Patrimonio. Gobierno de Chile.
