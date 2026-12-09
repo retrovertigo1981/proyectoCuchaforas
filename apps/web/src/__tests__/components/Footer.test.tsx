@@ -98,4 +98,16 @@ describe('Footer', () => {
     const logoLink = logo.closest('a');
     expect(logoLink).toHaveAttribute('href', '/');
   });
+
+  it('should render the Hexagono 8 studio signature', () => {
+    renderWithRouter();
+    const signature = screen.getByRole('link', { name: /hexagono 8/i });
+
+    expect(signature).toHaveAttribute(
+      'href',
+      'https://hexagono8.vercel.app/'
+    );
+    expect(signature).toHaveAttribute('target', '_blank');
+    expect(signature).toHaveAttribute('rel', 'noopener noreferrer');
+  });
 });

@@ -121,6 +121,18 @@ export const Footer = () => {
             © {new Date().getFullYear()} Cuchaforas. Todos los derechos
             reservados.
           </p>
+
+          <p className="text-xs text-white">
+            Desarrollado por{' '}
+            <a
+              href="https://hexagono8.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono font-semibold uppercase tracking-[0.15em] transition-colors hover:text-[#F05500]"
+            >
+              Hexagono 8<span className="text-[#F05500]">.</span>
+            </a>
+          </p>
         </motion.div>
       </div>
     </footer>
