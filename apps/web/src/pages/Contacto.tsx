@@ -235,7 +235,7 @@ export default function Contacto() {
                 <div className="space-y-6">
                   {/* Email */}
                   <a
-                    href="mailto:contacto@cuchaforas.cl"
+                    href="mailto:holacuchaforas@gmail.com"
                     className="flex items-center gap-4 group"
                   >
                     <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
@@ -246,7 +246,7 @@ export default function Contacto() {
                         Email
                       </p>
                       <p className="text-sm text-muted-foreground">
-                        contacto@cuchaforas.cl
+                        holacuchaforas@gmail.com
                       </p>
                     </div>
                   </a>

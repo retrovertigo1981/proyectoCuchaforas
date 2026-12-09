@@ -8,13 +8,13 @@
 #
 # Variables:
 #   CUCHAFORAS_API_URL          URL base del API (default: https://api.proyectocuchaforas.cl)
-#   CUCHAFORAS_EXPECTED_VERSION Versión esperada del plugin (default: 0.1.0)
+#   CUCHAFORAS_EXPECTED_VERSION Versión esperada del plugin (default: 0.2.0)
 
 set -uo pipefail
 
 BASE="${CUCHAFORAS_API_URL:-https://api.proyectocuchaforas.cl}"
 SCOPE="${1:-all}"
-EXPECTED_VERSION="${CUCHAFORAS_EXPECTED_VERSION:-0.1.0}"
+EXPECTED_VERSION="${CUCHAFORAS_EXPECTED_VERSION:-0.2.0}"
 
 PASS=0
 FAIL=0

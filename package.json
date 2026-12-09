@@ -20,8 +20,8 @@
     "test:perf": "pnpm --filter @cuchaforas/web test:perf",
     "test:perf:report": "pnpm --filter @cuchaforas/web test:perf:report",
     "test:perf:audit": "pnpm --filter @cuchaforas/web test:perf:audit",
-    "test:cms": "docker run --rm -v \"$PWD/apps/cms/plugin/cuchaforas-core:/app\" -w /app php:8.3-cli-alpine php tests/serializer.php",
-    "test:cms:php": "php apps/cms/plugin/cuchaforas-core/tests/serializer.php",
+    "test:cms": "docker run --rm -v \"$PWD/apps/cms/plugin/cuchaforas-core:/app\" -w /app php:8.3-cli-alpine sh -c 'php tests/serializer.php && php tests/mailer.php'",
+    "test:cms:php": "php apps/cms/plugin/cuchaforas-core/tests/serializer.php && php apps/cms/plugin/cuchaforas-core/tests/mailer.php",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

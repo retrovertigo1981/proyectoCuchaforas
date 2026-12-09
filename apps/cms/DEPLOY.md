@@ -72,14 +72,22 @@ Si WP-CLI no está disponible, hazlo desde `wp-admin`:
 Añade antes de `/* That's all, stop editing! */`:
 
 ```php
-define( 'CUCHAFORAS_CONTACT_EMAIL', 'contacto@cuchaforas.cl' );
+define( 'CUCHAFORAS_CONTACT_EMAIL', 'holacuchaforas@gmail.com' );
 define( 'CUCHAFORAS_HCAPTCHA_SECRET', 'SECRET_DE_HCAPTCHA' );
-define( 'CUCHAFORAS_CONTACT_FROM', 'no-reply@proyectocuchaforas.cl' ); // opcional
+define( 'CUCHAFORAS_CONTACT_FROM', 'no-reply@proyectocuchaforas.cl' );
 define( 'CUCHAFORAS_FRONTEND_URL', 'https://proyectocuchaforas.cl' );
+
+// SMTP del hosting. El plugin configura PHPMailer con estas credenciales.
+define( 'CUCHAFORAS_SMTP_HOST', 'smtp.hostinger.com' );
+define( 'CUCHAFORAS_SMTP_PORT', 465 );
+define( 'CUCHAFORAS_SMTP_USER', 'no-reply@proyectocuchaforas.cl' );
+define( 'CUCHAFORAS_SMTP_PASS', 'CONTRASEÑA_DEL_BUZON' );
+define( 'CUCHAFORAS_SMTP_SECURE', 'ssl' );
 ```
 
 - `CUCHAFORAS_HCAPTCHA_SECRET`: la **Secret Key** del dashboard de hCaptcha (no la Site Key).
 - `CUCHAFORAS_CONTACT_FROM`: remitente; debe existir en el dominio y tener SPF/DKIM.
+- `CUCHAFORAS_SMTP_PASS`: contraseña del buzón. Nunca debe ir al repositorio.
 - `CUCHAFORAS_FRONTEND_URL`: a dónde redirige el tema headless.
 
 ---
@@ -110,9 +118,21 @@ curl -s -o /dev/null -w "%{http_code}\n" https://api.proyectocuchaforas.cl/wp-js
 
 ## 6. SMTP
 
-`wp_mail()` necesita SMTP autenticado del hosting. Instala **WP Mail SMTP** (o el
-equivalente de Hostinger) y configura las credenciales del correo del dominio.
-Prueba el formulario de contacto desde el frontend.
+El plugin configura PHPMailer automáticamente con las constantes
+`CUCHAFORAS_SMTP_*`. **No necesitas WP Mail SMTP** para el formulario.
+
+1. Crea el buzón `no-reply@proyectocuchaforas.cl` en hPanel → Correos electrónicos.
+2. Define las constantes SMTP del paso 3 en `wp-config.php`.
+3. Prueba el envío directo desde el servidor:
+
+   ```bash
+   wp eval 'var_dump(wp_mail("holacuchaforas@gmail.com", "Prueba Cuchaforas", "Correo de prueba"));'
+   ```
+
+4. Debe devolver `true`. Revisa la bandeja y spam de Gmail; confirma SPF/DKIM.
+
+Si instalaste WP Mail SMTP antes, desactívalo para que no compita con el mailer
+del plugin. Solo hace falta si quieres logs, reenvíos o una UI de diagnóstico.
 
 ---
 

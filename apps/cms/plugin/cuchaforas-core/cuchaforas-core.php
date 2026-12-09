@@ -3,7 +3,7 @@
  * Plugin Name: Cuchaforas Core
  * Plugin URI: https://proyectocuchaforas.cl
  * Description: CMS headless de Cuchaforas: tipos de contenido, campos, API y hardening.
- * Version: 0.1.0
+ * Version: 0.2.0
  * Requires at least: 6.5
  * Requires PHP: 8.1
  * Author: Cuchaforas
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CUCHAFORAS_CORE_VERSION', '0.1.0' );
+define( 'CUCHAFORAS_CORE_VERSION', '0.2.0' );
 define( 'CUCHAFORAS_CORE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'CUCHAFORAS_CORE_URL', plugin_dir_url( __FILE__ ) );
 
@@ -27,6 +27,7 @@ require_once CUCHAFORAS_CORE_PATH . 'includes/serializers.php';
 require_once CUCHAFORAS_CORE_PATH . 'includes/rest.php';
 require_once CUCHAFORAS_CORE_PATH . 'includes/hardening.php';
 require_once CUCHAFORAS_CORE_PATH . 'includes/contacto.php';
+require_once CUCHAFORAS_CORE_PATH . 'includes/mailer.php';
 
 /**
  * Aviso si Secure Custom Fields no está activo.

@@ -99,11 +99,22 @@ envuelve en `{ data, meta }` y las imágenes salen como URL (`acf.imagen_de_perf
 ## Constantes (`wp-config.php`, nunca en el repo)
 
 ```php
-define( 'CUCHAFORAS_CONTACT_EMAIL', 'contacto@cuchaforas.cl' );
+define( 'CUCHAFORAS_CONTACT_EMAIL', 'holacuchaforas@gmail.com' );
 define( 'CUCHAFORAS_HCAPTCHA_SECRET', '...' );
-define( 'CUCHAFORAS_CONTACT_FROM', 'no-reply@cuchaforas.cl' ); // opcional
+define( 'CUCHAFORAS_CONTACT_FROM', 'no-reply@proyectocuchaforas.cl' );
 define( 'CUCHAFORAS_FRONTEND_URL', 'https://proyectocuchaforas.cl' );
+
+// SMTP: el plugin configura PHPMailer si estas constantes existen.
+define( 'CUCHAFORAS_SMTP_HOST', 'smtp.hostinger.com' );
+define( 'CUCHAFORAS_SMTP_PORT', 465 );
+define( 'CUCHAFORAS_SMTP_USER', 'no-reply@proyectocuchaforas.cl' );
+define( 'CUCHAFORAS_SMTP_PASS', '...' );
+define( 'CUCHAFORAS_SMTP_SECURE', 'ssl' );
 ```
+
+El mailer vive en `includes/mailer.php` y no requiere WP Mail SMTP. Si defines
+`CUCHAFORAS_SMTP_DISABLED` como `true`, el plugin deja el transporte por defecto
+de WordPress (útil para pruebas locales).
 
 ## Verificación
 
