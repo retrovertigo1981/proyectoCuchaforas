@@ -1,10 +1,11 @@
 import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Instagram, Facebook, Send } from 'lucide-react';
+import { Mail, Instagram, Send } from 'lucide-react';
 import HCaptcha from '@hcaptcha/react-hcaptcha';
 import { toast } from 'sonner';
 import { Banner } from '@/components/Banner';
 import { Footer } from '@/components/Footer';
+import { BloggerIcon } from '@/components/icons/BloggerIcon';
 import { apiUrl } from '@/lib/api';
 
 type ContactoResponse = {
@@ -253,7 +254,7 @@ export default function Contacto() {
 
                   {/* Instagram */}
                   <a
-                    href="https://instagram.com/cuchaforas"
+                    href="https://www.instagram.com/proyectocuchaforas/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-4 group"
@@ -266,27 +267,27 @@ export default function Contacto() {
                         Instagram
                       </p>
                       <p className="text-sm text-muted-foreground">
-                        @cuchaforas
+                        @proyectocuchaforas
                       </p>
                     </div>
                   </a>
 
-                  {/* Facebook */}
+                  {/* Blogger */}
                   <a
-                    href="https://facebook.com/cuchaforas"
+                    href="https://cuchaforasbitacora.blogspot.com/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-4 group"
                   >
                     <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                      <Facebook className="w-6 h-6 text-primary" />
+                      <BloggerIcon className="w-6 h-6 text-primary" />
                     </div>
                     <div>
                       <p className="font-medium text-foreground group-hover:text-primary transition-colors">
-                        Facebook
+                        Blogger
                       </p>
-                      <p className="text-sm text-muted-foreground">
-                        /cuchaforas
+                      <p className="text-sm text-muted-foreground break-all">
+                        cuchaforasbitacora.blogspot.com
                       </p>
                     </div>
                   </a>

@@ -1,10 +1,11 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { Link, useLocation } from 'react-router';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, Share2, X } from 'lucide-react';
+import { Instagram, Menu, Share2, X } from 'lucide-react';
 import { useClickOutside } from '@/hooks/useClickOutside';
 import { useMobile } from '@/hooks/useMobile';
 import { ShareMenu } from '@/components/ShareMenu';
+import { BloggerIcon } from '@/components/icons/BloggerIcon';
 import {
   containerLinksVariants,
   itemLinkVariants,
@@ -148,14 +149,20 @@ export const Navbar = ({ onMenuStateChange }: NavbarProps = {}) => {
             transition={{
               duration: 0.6,
             }}
-            className={`fixed min-h-screen z-[60] top-0 right-0 w-96 ${isMobile ? 'bg-black' : 'bg-black/50'} shadow-2xl overflow-hidden`}
+            className={`fixed top-0 right-0 z-[60] flex min-h-screen w-96 flex-col ${
+              isMobile ? 'bg-black' : 'bg-black/50'
+            } shadow-2xl overflow-y-auto`}
           >
-            <div className=" relative w-full mb-5">
-              <button className="absolute top-4  right-4">
+            <div className="relative w-full mb-5">
+              <button
+                type="button"
+                aria-label="Cerrar menú"
+                className="absolute top-4 right-4"
+                onClick={() => setMenuOpen(false)}
+              >
                 <X
                   size={32}
-                  className=" text-white hover:text-brand-mustard transition-colors duration-300"
-                  onClick={() => setMenuOpen(false)}
+                  className="text-white hover:text-brand-mustard transition-colors duration-300"
                 />
               </button>
             </div>
@@ -203,6 +210,37 @@ export const Navbar = ({ onMenuStateChange }: NavbarProps = {}) => {
                   </motion.div>
                 );
               })}
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 1.4, ease: 'easeOut' }}
+              className="mt-auto flex flex-col items-center gap-3 pb-8 pt-10"
+            >
+              <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-white/40">
+                Síguenos
+              </p>
+              <div className="flex items-center gap-4">
+                <a
+                  href="https://www.instagram.com/proyectocuchaforas/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram de Cucháforas"
+                  className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-brand-mustard hover:text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-mustard"
+                >
+                  <Instagram className="h-5 w-5" />
+                </a>
+                <a
+                  href="https://cuchaforasbitacora.blogspot.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Blog de Cucháforas"
+                  className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-brand-mustard hover:text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-mustard"
+                >
+                  <BloggerIcon className="h-5 w-5" />
+                </a>
+              </div>
             </motion.div>
           </motion.div>
         )}

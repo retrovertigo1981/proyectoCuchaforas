@@ -184,6 +184,29 @@ describe('Navbar', () => {
     expect(logo.tagName).toBe('IMG');
   });
 
+  it('should render Instagram and Blogger links in the menu footer', () => {
+    renderWithRouter();
+    fireEvent.click(screen.getByText('Menú').closest('button')!);
+
+    const instagram = screen.getByRole('link', {
+      name: /instagram de cucháforas/i,
+    });
+    const blogger = screen.getByRole('link', {
+      name: /blog de cucháforas/i,
+    });
+
+    expect(instagram).toHaveAttribute(
+      'href',
+      'https://www.instagram.com/proyectocuchaforas/'
+    );
+    expect(blogger).toHaveAttribute(
+      'href',
+      'https://cuchaforasbitacora.blogspot.com/'
+    );
+    expect(instagram).toHaveAttribute('target', '_blank');
+    expect(blogger).toHaveAttribute('target', '_blank');
+  });
+
   it('should open share links in a new tab safely', () => {
     renderWithRouter();
     const shareButton = screen.getByText('Compartir').closest('button');
