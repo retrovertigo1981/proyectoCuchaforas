@@ -1,6 +1,11 @@
+import { motion } from 'framer-motion';
 import { Facebook, Instagram, Link2, Share2, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon';
+import {
+  containerLinksVariants,
+  itemLinkVariants,
+} from '@/components/navbarMotion';
 
 const SHARE_TEXT =
   'Cucháforas — Cartografía artística de mujeres que crean y crían en Chile.';
@@ -81,82 +86,103 @@ export const ShareMenu = ({ onClose }: ShareMenuProps) => {
         <X size={26} />
       </button>
 
-      <h2 className="font-display text-2xl font-semibold">Compartir</h2>
-      <p className="mt-2 text-sm leading-relaxed text-white/60">
-        Ayúdanos a difundir la Cartografía.
-      </p>
+      <motion.div
+        initial={{ opacity: 0, y: -8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, delay: 0.4, ease: 'easeOut' }}
+      >
+        <h2 className="font-display text-2xl font-semibold">Compartir</h2>
+        <p className="mt-2 text-sm leading-relaxed text-white/60">
+          Ayúdanos a difundir la Cartografía.
+        </p>
+      </motion.div>
 
-      {canNativeShare && (
-        <button
-          type="button"
-          onClick={handleNativeShare}
-          className="mt-6 flex items-center justify-center gap-2 rounded-full bg-brand-mustard-light px-4 py-3 text-sm font-semibold text-black transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-mustard"
-        >
-          <Share2 className="h-4 w-4" />
-          Compartir desde el dispositivo
-        </button>
-      )}
+      <motion.div
+        className="mt-6 space-y-1.5"
+        variants={containerLinksVariants}
+        initial="hidden"
+        animate="visible"
+      >
+        {canNativeShare && (
+          <motion.div variants={itemLinkVariants} className="mb-3">
+            <button
+              type="button"
+              onClick={handleNativeShare}
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-brand-mustard-light px-4 py-3 text-sm font-semibold text-black transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-mustard"
+            >
+              <Share2 className="h-4 w-4" />
+              Compartir desde el dispositivo
+            </button>
+          </motion.div>
+        )}
 
-      <div className="mt-6 space-y-1.5">
-        <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={onClose}
-          className={rowClassName}
-        >
-          <span className={iconClassName}>
-            <WhatsAppIcon className="h-5 w-5" />
-          </span>
-          <span className="font-display text-sm font-medium">WhatsApp</span>
-        </a>
-
-        <a
-          href={facebookUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={onClose}
-          className={rowClassName}
-        >
-          <span className={iconClassName}>
-            <Facebook className="h-5 w-5" />
-          </span>
-          <span className="font-display text-sm font-medium">Facebook</span>
-        </a>
-
-        <button
-          type="button"
-          onClick={() =>
-            copyLink('Pégalo en tu historia de Instagram.')
-          }
-          className={rowClassName}
-        >
-          <span className={iconClassName}>
-            <Instagram className="h-5 w-5" />
-          </span>
-          <span className="min-w-0">
-            <span className="font-display block text-sm font-medium">
-              Instagram
+        <motion.div variants={itemLinkVariants}>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={onClose}
+            className={rowClassName}
+          >
+            <span className={iconClassName}>
+              <WhatsAppIcon className="h-5 w-5" />
             </span>
-            <span className="block text-[11px] leading-snug text-white/55">
-              Copia el enlace para tu historia
-            </span>
-          </span>
-        </button>
+            <span className="font-display text-sm font-medium">WhatsApp</span>
+          </a>
+        </motion.div>
 
-        <button
-          type="button"
-          onClick={() => copyLink('Compártelo donde quieras.')}
-          className={rowClassName}
-        >
-          <span className={iconClassName}>
-            <Link2 className="h-5 w-5" />
-          </span>
-          <span className="font-display text-sm font-medium">
-            Copiar enlace
-          </span>
-        </button>
-      </div>
+        <motion.div variants={itemLinkVariants}>
+          <a
+            href={facebookUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={onClose}
+            className={rowClassName}
+          >
+            <span className={iconClassName}>
+              <Facebook className="h-5 w-5" />
+            </span>
+            <span className="font-display text-sm font-medium">Facebook</span>
+          </a>
+        </motion.div>
+
+        <motion.div variants={itemLinkVariants}>
+          <button
+            type="button"
+            onClick={() =>
+              copyLink('Pégalo en tu historia de Instagram.')
+            }
+            className={rowClassName}
+          >
+            <span className={iconClassName}>
+              <Instagram className="h-5 w-5" />
+            </span>
+            <span className="min-w-0">
+              <span className="font-display block text-sm font-medium">
+                Instagram
+              </span>
+              <span className="block text-[11px] leading-snug text-white/55">
+                Copia el enlace para tu historia
+              </span>
+            </span>
+          </button>
+        </motion.div>
+
+        <motion.div variants={itemLinkVariants}>
+          <button
+            type="button"
+            onClick={() => copyLink('Compártelo donde quieras.')}
+            className={rowClassName}
+          >
+            <span className={iconClassName}>
+              <Link2 className="h-5 w-5" />
+            </span>
+            <span className="font-display text-sm font-medium">
+              Copiar enlace
+            </span>
+          </button>
+        </motion.div>
+      </motion.div>
 
       <p className="mt-auto pt-8 text-[11px] leading-relaxed text-white/50">
         Instagram no permite compartir enlaces desde la web; el botón copia la

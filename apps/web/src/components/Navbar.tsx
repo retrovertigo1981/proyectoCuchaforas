@@ -5,6 +5,10 @@ import { Menu, Share2, X } from 'lucide-react';
 import { useClickOutside } from '@/hooks/useClickOutside';
 import { useMobile } from '@/hooks/useMobile';
 import { ShareMenu } from '@/components/ShareMenu';
+import {
+  containerLinksVariants,
+  itemLinkVariants,
+} from '@/components/navbarMotion';
 import logo from '@/assets/img/cuchaforas_logo_rojo.svg';
 
 const navigation = [
@@ -39,31 +43,6 @@ export const Navbar = ({ onMenuStateChange }: NavbarProps = {}) => {
       x: 0,
       color: '#c4c4c4',
       transition: { duration: 0.3, ease: 'easeOut' as const },
-    },
-  } as const;
-
-  const containerLinksVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1, // Tiempo entre cada link
-        delayChildren: 0.8, // Espera a que el panel lateral termine de entrar
-      },
-    },
-  } as const;
-
-  const itemLinkVariants = {
-    hidden: { x: 50, opacity: 0 },
-    visible: {
-      x: 0,
-      opacity: 1,
-      transition: {
-        type: 'spring', // Cambiamos a resorte
-        stiffness: 200, // Rigidez: cuánto "tira" el resorte
-        damping: 7, // Amortiguación: cuánto tarda en detenerse (menos es más rebote)
-        mass: 0.8, // Masa: lo hace sentir más ligero o pesado
-      },
     },
   } as const;
 
