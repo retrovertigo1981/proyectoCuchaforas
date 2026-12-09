@@ -1,10 +1,14 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { BrowserRouter } from 'react-router';
 import { Navbar } from '@/components/Navbar';
 
 vi.mock('@/hooks/useMobile', () => ({
   useMobile: vi.fn(() => false),
+}));
+
+vi.mock('sonner', () => ({
+  toast: vi.fn(),
 }));
 
 describe('Navbar', () => {
@@ -19,6 +23,14 @@ describe('Navbar', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText: vi.fn().mockResolvedValue(undefined) },
+      configurable: true,
+    });
+    Object.defineProperty(navigator, 'share', {
+      value: undefined,
+      configurable: true,
+    });
   });
 
   it('should render menu button', () => {
@@ -46,23 +58,83 @@ describe('Navbar', () => {
     expect(screen.getByText('Contacto')).toBeInTheDocument();
   });
 
-  it('should open social menu when share button is clicked', () => {
-    renderWithRouter();
+  it('should open share menu with WhatsApp and Facebook links', () => {
+    renderWithRouter('/proceso');
     const shareButton = screen.getByText('Compartir').closest('button');
     expect(shareButton).toBeInTheDocument();
-    
+
     fireEvent.click(shareButton!);
-    
-    const socialLinks = screen.getAllByRole('link');
-    const facebookLink = socialLinks.find(link => 
-      link.getAttribute('href') === 'https://facebook.com'
+
+    const expectedUrl = encodeURIComponent(window.location.href);
+    const whatsapp = screen.getByRole('link', { name: /whatsapp/i });
+    const facebook = screen.getByRole('link', { name: /facebook/i });
+
+    expect(whatsapp.getAttribute('href')).toContain('https://wa.me/?text=');
+    expect(whatsapp.getAttribute('href')).toContain(expectedUrl);
+    expect(facebook.getAttribute('href')).toContain(
+      'https://www.facebook.com/sharer/sharer.php?u='
     );
-    const instagramLink = socialLinks.find(link => 
-      link.getAttribute('href') === 'https://instagram.com'
+    expect(facebook.getAttribute('href')).toContain(expectedUrl);
+    expect(
+      screen.getByRole('button', { name: /instagram/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /copiar enlace/i })
+    ).toBeInTheDocument();
+  });
+
+  it('should copy the current URL from the copy action', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText },
+      configurable: true,
+    });
+
+    renderWithRouter('/equipo');
+    fireEvent.click(screen.getByText('Compartir').closest('button')!);
+    fireEvent.click(screen.getByRole('button', { name: /copiar enlace/i }));
+
+    await waitFor(() => {
+      expect(writeText).toHaveBeenCalledWith(window.location.href);
+    });
+  });
+
+  it('should copy the URL for Instagram', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText },
+      configurable: true,
+    });
+
+    renderWithRouter('/creadoras');
+    fireEvent.click(screen.getByText('Compartir').closest('button')!);
+    fireEvent.click(screen.getByRole('button', { name: /instagram/i }));
+
+    await waitFor(() => {
+      expect(writeText).toHaveBeenCalledWith(window.location.href);
+    });
+  });
+
+  it('should use the native share API when available', async () => {
+    const share = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'share', {
+      value: share,
+      configurable: true,
+    });
+
+    renderWithRouter('/');
+    fireEvent.click(screen.getByText('Compartir').closest('button')!);
+    fireEvent.click(
+      screen.getByRole('button', { name: /compartir desde el dispositivo/i })
     );
-    
-    expect(facebookLink).toBeInTheDocument();
-    expect(instagramLink).toBeInTheDocument();
+
+    await waitFor(() => {
+      expect(share).toHaveBeenCalledWith({
+        title: 'Cucháforas',
+        text: expect.stringContaining('Cartografía'),
+        url: window.location.href,
+      });
+    });
   });
 
   it('should close menu when X button is clicked', () => {
@@ -112,17 +184,18 @@ describe('Navbar', () => {
     expect(logo.tagName).toBe('IMG');
   });
 
-  it('should have social links with target="_blank"', () => {
+  it('should open share links in a new tab safely', () => {
     renderWithRouter();
     const shareButton = screen.getByText('Compartir').closest('button');
     fireEvent.click(shareButton!);
-    
-    const socialLinks = screen.getAllByRole('link').filter(link => 
-      link.getAttribute('href')?.includes('facebook.com') || 
-      link.getAttribute('href')?.includes('instagram.com')
-    );
-    
-    socialLinks.forEach(link => {
+
+    const shareLinks = screen.getAllByRole('link').filter((link) => {
+      const href = link.getAttribute('href') ?? '';
+      return href.includes('wa.me') || href.includes('facebook.com/sharer');
+    });
+
+    expect(shareLinks).toHaveLength(2);
+    shareLinks.forEach((link) => {
       expect(link).toHaveAttribute('target', '_blank');
       expect(link).toHaveAttribute('rel', 'noopener noreferrer');
     });

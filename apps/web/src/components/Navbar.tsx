@@ -1,9 +1,10 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { Link, useLocation } from 'react-router';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, Share2, X, Instagram } from 'lucide-react';
+import { Menu, Share2, X } from 'lucide-react';
 import { useClickOutside } from '@/hooks/useClickOutside';
 import { useMobile } from '@/hooks/useMobile';
+import { ShareMenu } from '@/components/ShareMenu';
 import logo from '@/assets/img/cuchaforas_logo_rojo.svg';
 
 const navigation = [
@@ -78,10 +79,32 @@ export const Navbar = ({ onMenuStateChange }: NavbarProps = {}) => {
 
   const menuRef = useRef<HTMLDivElement>(null);
   const socialRef = useRef<HTMLDivElement>(null);
+  const shareTriggerRef = useRef<HTMLButtonElement>(null);
+
+  const closeSocial = useCallback(() => {
+    setSocialOpen(false);
+    window.requestAnimationFrame(() => shareTriggerRef.current?.focus());
+  }, []);
 
   // Usamos el hook pasando la ref y la acción
   useClickOutside(menuRef, () => setMenuOpen(false));
-  useClickOutside(socialRef, () => setSocialOpen(false));
+  useClickOutside(socialRef, closeSocial);
+
+  useEffect(() => {
+    if (!menuOpen && !socialOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      if (socialOpen) {
+        closeSocial();
+      } else {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [menuOpen, socialOpen, closeSocial]);
 
   return (
     <div className=" min-w-screen h-20 flex justify-end z-50 p-5">
@@ -110,12 +133,17 @@ export const Navbar = ({ onMenuStateChange }: NavbarProps = {}) => {
 
         {/* Botón de Compartir */}
         <motion.button
+          ref={shareTriggerRef}
+          type="button"
           className={`flex items-center ${menuOpen || socialOpen ? 'hidden' : 'block'}`}
           initial="initial"
           whileHover="hover"
           onClick={() => {
             setSocialOpen(true);
           }}
+          aria-haspopup="dialog"
+          aria-expanded={socialOpen}
+          aria-controls="share-panel"
         >
           <motion.span
             variants={textVariants}
@@ -201,58 +229,26 @@ export const Navbar = ({ onMenuStateChange }: NavbarProps = {}) => {
         )}
       </AnimatePresence>
 
-      {/* Menu Desplegable RR.SS */}
+      {/* Panel de compartir */}
 
       <AnimatePresence>
         {socialOpen && (
           <motion.div
             ref={socialRef}
+            id="share-panel"
+            role="dialog"
+            aria-label="Compartir"
             initial={{ right: -500 }}
             animate={{ right: 0 }}
             exit={{ right: -500 }}
             transition={{
               duration: 0.6,
             }}
-            className={`fixed min-h-screen z-[60] top-0 right-0 w-28 ${isMobile ? 'bg-black' : 'bg-black/50'} shadow-2xl overflow-hidden`}
+            className={`fixed top-0 right-0 z-[60] min-h-screen w-72 overflow-y-auto shadow-2xl sm:w-80 ${
+              isMobile ? 'bg-black' : 'bg-black/85 backdrop-blur-md'
+            }`}
           >
-            <motion.div
-              className="flex flex-col items-center gap-4 px-4 py-4 space-y-1 mt-10"
-              variants={containerLinksVariants}
-              initial="hidden"
-              animate="visible"
-            >
-              <motion.div variants={itemLinkVariants}>
-                <Link
-                  to="https://facebook.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-white hover:text-brand-mustard transition-colors duration-300"
-                >
-                  <svg
-                    viewBox="0 0 40 40"
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="w-10 h-10 fill-current"
-                  >
-                    <g id="Blogger">
-                      <path d="M15.52,34A9.42,9.42,0,0,1,6.1,24.58V15.29A9.29,9.29,0,0,1,15.38,6h4.93c4.16,0,8.23,3.61,8.23,7v1.45a2.34,2.34,0,0,0,2.34,2.34h1.46a1.56,1.56,0,0,1,1.56,1.56v6.5A9.11,9.11,0,0,1,24.79,34ZM21.9,15.07h0a1.75,1.75,0,0,0-1.75-1.75H14.88a1.75,1.75,0,0,0-1.76,1.75h0a1.76,1.76,0,0,0,1.76,1.76h5.27A1.75,1.75,0,0,0,21.9,15.07ZM27,25h0a1.75,1.75,0,0,0-1.76-1.75H14.88A1.75,1.75,0,0,0,13.12,25h0a1.76,1.76,0,0,0,1.76,1.76H25.22A1.76,1.76,0,0,0,27,25Z" />
-                    </g>
-                  </svg>
-                </Link>
-              </motion.div>
-
-              <motion.div variants={itemLinkVariants}>
-                <Link
-                  to="https://instagram.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Instagram
-                    size={32}
-                    className="text-white hover:text-brand-mustard transition-colors duration-300"
-                  />
-                </Link>
-              </motion.div>
-            </motion.div>
+            <ShareMenu onClose={closeSocial} />
           </motion.div>
         )}
       </AnimatePresence>
