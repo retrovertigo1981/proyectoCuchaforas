@@ -13,6 +13,12 @@ const fadeUp = {
   transition: { duration: 0.7, ease: 'easeOut' as const },
 };
 
+const bioCamila = [
+  'Camila Rojas Contardo (Berlín, 1978) es una artesana y artista multidisciplinaria con más de veinte años de trayectoria dedicada a la exploración matérica entre la cerámica, la orfebrería y la talla en madera.',
+  'Inició su camino en el metal en el año 2000 con la joyería de autor y en 2015 consolidó su taller de cerámica, profundizando su formación durante estos dos últimos años (2025-2026) en el laboratorio cerámico anual de Verónica Córdoba (Rocas Raras). En los últimos años ha incorporado la talla en madera nativa y la técnica japonesa del Yakisugi, desplazando el objeto doméstico —como el anillo, el florero o la cuchara— hacia una dimensión escultórica. Paralelamente, vincula el oficio con los libros tras dirigir por más de una década Quilombo Ediciones.',
+  'Reconocida por el Estado en el Registro Nacional de Artesanía, obtuvo dos FONDART Nacional (2024 y 2025) por sus series Luto, floreros de la impermanencia y Cucháforas. Actualmente, su obra Vulva integra la muestra de pequeño formato cerámico Paisaje en la Sala Rocas Raras (Córdoba, Argentina). Vive, crea e imparte clases en su taller en Olmué, Chile.',
+];
+
 type Bloque = { type: 'p' | 'quote'; text: string };
 
 type Paso = {
@@ -178,11 +184,21 @@ export default function Proceso() {
           >
             El proceso
           </motion.span>
-          <motion.h1
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display mt-3 text-4xl font-semibold text-foreground sm:text-6xl"
+            className="mx-auto mt-8 max-w-3xl space-y-4 text-left text-base leading-relaxed text-foreground/70 sm:text-lg"
+          >
+            {bioCamila.map((parrafo) => (
+              <p key={parrafo}>{parrafo}</p>
+            ))}
+          </motion.div>
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="font-display mt-10 text-4xl font-semibold text-foreground sm:text-6xl"
           >
             Cinco momentos del taller
           </motion.h1>

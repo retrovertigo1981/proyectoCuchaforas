@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, fireEvent, within } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { ArtesanaDetail } from '@/components/ArtesanaDetail';
 import * as artesanasApi from '@/utils/artesanasApi';
@@ -218,5 +218,83 @@ describe('ArtesanaDetail', () => {
     render(<ArtesanaDetail artesanaId="123" onBack={mockOnBack} />);
 
     expect(mockFetchCompleteArtesanaData).toHaveBeenCalledWith('123');
+  });
+
+  it('should open the viewer when a work image is clicked', async () => {
+    mockFetchCompleteArtesanaData.mockResolvedValue(mockArtesanaData);
+
+    render(<ArtesanaDetail artesanaId="1" onBack={mockOnBack} />);
+
+    const workImage = await screen.findByAltText('Trabajo 1 de María Ejemplo');
+    fireEvent.click(workImage);
+
+    const dialog = await screen.findByRole('dialog');
+    expect(dialog).toBeInTheDocument();
+    expect(screen.getByText('Pieza 01 · Cerámica')).toBeInTheDocument();
+    expect(
+      screen.getByAltText('Vista ampliada: Trabajo 1 de María Ejemplo')
+    ).toHaveAttribute('src', 'https://example.com/trabajo1.jpg');
+    expect(within(dialog).getByText('María Ejemplo')).toBeInTheDocument();
+  });
+
+  it('should close the viewer with the close button', async () => {
+    mockFetchCompleteArtesanaData.mockResolvedValue(mockArtesanaData);
+
+    render(<ArtesanaDetail artesanaId="1" onBack={mockOnBack} />);
+
+    fireEvent.click(await screen.findByAltText('Trabajo 1 de María Ejemplo'));
+    await screen.findByRole('dialog');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Cerrar' }));
+
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+  });
+
+  it('should close the viewer with Escape', async () => {
+    mockFetchCompleteArtesanaData.mockResolvedValue(mockArtesanaData);
+
+    render(<ArtesanaDetail artesanaId="1" onBack={mockOnBack} />);
+
+    fireEvent.click(await screen.findByAltText('Trabajo 2 de María Ejemplo'));
+    await screen.findByRole('dialog');
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+  });
+
+  it('should close the viewer when clicking the backdrop', async () => {
+    mockFetchCompleteArtesanaData.mockResolvedValue(mockArtesanaData);
+
+    render(<ArtesanaDetail artesanaId="1" onBack={mockOnBack} />);
+
+    fireEvent.click(await screen.findByAltText('Trabajo 1 de María Ejemplo'));
+    const dialog = await screen.findByRole('dialog');
+
+    fireEvent.click(dialog);
+
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+  });
+
+  it('should show the piece label when there is only one work image', async () => {
+    const dataWithSingleImage = {
+      ...mockArtesanaData,
+      imagenesTrabajo: ['https://example.com/trabajo1.jpg'],
+    };
+
+    mockFetchCompleteArtesanaData.mockResolvedValue(dataWithSingleImage);
+
+    render(<ArtesanaDetail artesanaId="1" onBack={mockOnBack} />);
+
+    fireEvent.click(await screen.findByAltText('Trabajo 1 de María Ejemplo'));
+
+    expect(await screen.findByText('Pieza 01 · Cerámica')).toBeInTheDocument();
+    expect(screen.queryByText(/Pieza 02/)).not.toBeInTheDocument();
   });
 });

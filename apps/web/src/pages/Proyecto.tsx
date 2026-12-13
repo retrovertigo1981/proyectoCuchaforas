@@ -73,9 +73,6 @@ export default function Proyecto() {
           >
             Sobre criar y crear en estos tiempos
           </motion.p>
-          <motion.p {...fadeUp} className="mt-4 text-sm text-white/70">
-            Artista Responsable: Camila Rojas Contardo
-          </motion.p>
         </div>
       </section>
 
@@ -239,7 +236,7 @@ export default function Proyecto() {
         </div>
       </section>
 
-      {/* 365 — párrafo 5 (literal) */}
+      {/* 300 — párrafo 5 */}
       <section className="overflow-hidden bg-background py-20 sm:py-28">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -247,7 +244,7 @@ export default function Proyecto() {
             className="grid items-center gap-10 lg:grid-cols-[auto,1fr]"
           >
             <div className="font-display text-[8rem] font-bold leading-none text-brand-red/90 sm:text-[12rem]">
-              365
+              300
             </div>
             <div className="max-w-2xl">
               <h2 className="font-display mb-4 text-3xl font-semibold text-foreground sm:text-4xl">
@@ -255,14 +252,13 @@ export default function Proyecto() {
               </h2>
               <p className="text-lg leading-relaxed text-foreground/80">
                 El proyecto rehúye la lógica del rendimiento. Concebido en su
-                origen bajo el imperativo de tallar 365 piezas —una por cada día
-                del año consagrado al cuidado—, el proceso debió confrontar la
-                resistencia física de la madera y las exigencias corporales de
-                la herramienta manual sin mediación mecánica. Esta restricción
-                material operó como un punto de inflexión conceptual y material:
-                tensionar el mandato de justificar la labor creadora mediante
-                cuotas cuantificables. Lejos de la acumulación numérica, el
-                valor de la propuesta radica en la reivindicación del ritmo
+                origen bajo el imperativo de tallar 300 piezas, el proceso debió
+                confrontar la resistencia física de la madera y las exigencias
+                corporales de la herramienta manual sin mediación mecánica. Esta
+                restricción material operó como un punto de inflexión conceptual
+                y material: tensionar el mandato de justificar la labor creadora
+                mediante cuotas cuantificables. Lejos de la acumulación numérica,
+                el valor de la propuesta radica en la reivindicación del ritmo
                 vital, la escucha del cuerpo y la dignidad del descanso como
                 actos de resistencia frente a la pulsión productivista.
               </p>
@@ -344,7 +340,7 @@ export default function Proyecto() {
               className="overflow-hidden rounded-3xl border border-border bg-card"
             >
               <img
-                src="/cuchafora_03.webp"
+                src="/ceramica.webp"
                 alt="Cerámica bruñida"
                 className="aspect-[4/3] w-full object-cover"
               />

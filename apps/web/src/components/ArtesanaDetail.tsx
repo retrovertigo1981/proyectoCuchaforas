@@ -1,7 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Mail, Phone, MapPin, Star } from 'lucide-react';
+import { ArrowLeft, Mail, Phone, MapPin, Maximize2, Star } from 'lucide-react';
 import { fetchCompleteArtesanaData } from '@/utils/artesanasApi';
+import { TrabajoViewer } from '@/components/TrabajoViewer';
+import { IMAGEN_FALLBACK } from '@/utils/imageFallback';
 
 interface CompleteArtesanaData {
   id: string;
@@ -28,6 +30,9 @@ export const ArtesanaDetail = ({ artesanaId, onBack }: ArtesanaDetailProps) => {
   );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [imagenAbierta, setImagenAbierta] = useState<number | null>(null);
+
+  const cerrarVisor = useCallback(() => setImagenAbierta(null), []);
 
   useEffect(() => {
     const loadArtesanaData = async () => {
@@ -228,27 +233,42 @@ export const ArtesanaDetail = ({ artesanaId, onBack }: ArtesanaDetailProps) => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {artesanaData.imagenesTrabajo.map((imagen, index) => (
-                    <motion.div
+                    <motion.button
                       key={index}
+                      type="button"
+                      onClick={() => setImagenAbierta(index)}
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: index * 0.1 }}
-                      className="aspect-video rounded-xl overflow-hidden bg-gradient-to-br from-muted to-muted/50"
+                      aria-label={`Ampliar trabajo ${index + 1} de ${artesanaData.nombre}`}
+                      className="group relative aspect-video w-full cursor-zoom-in overflow-hidden rounded-xl bg-gradient-to-br from-muted to-muted/50 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                     >
                       <img
                         src={imagen}
                         alt={`Trabajo ${index + 1} de ${artesanaData.nombre}`}
-                        className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                         onError={(e) => {
                           // Fallback if image fails to load
-                          const target = e.target as HTMLImageElement;
-                          target.src =
-                            'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjNmNGY2Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzk5YTNhZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkltYWdlbiBubyBkaXNwb25pYmxlPC90ZXh0Pjwvc3ZnPg==';
+                          e.currentTarget.src = IMAGEN_FALLBACK;
                         }}
                       />
-                    </motion.div>
+                      <span className="pointer-events-none absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-background/90 text-foreground shadow-sm backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
+                        <Maximize2 className="h-4 w-4" />
+                      </span>
+                    </motion.button>
                   ))}
                 </div>
+
+                <TrabajoViewer
+                  abierta={imagenAbierta !== null}
+                  imagenes={artesanaData.imagenesTrabajo}
+                  index={imagenAbierta ?? 0}
+                  nombre={artesanaData.nombre}
+                  disciplina={artesanaData.disciplina}
+                  onClose={cerrarVisor}
+                />
               </div>
             )}
           </div>

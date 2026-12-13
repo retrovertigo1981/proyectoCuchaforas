@@ -18,7 +18,7 @@ type Integrante = {
 
 const lead: Integrante = {
   folio: '01',
-  name: 'Camila Rojas Contardo',
+  name: 'Camila Rojas',
   area: 'Dirección y arte',
   detail: 'Responsable del proyecto · Artesana · Dirección de Arte',
 };
@@ -26,7 +26,7 @@ const lead: Integrante = {
 const equipo: Integrante[] = [
   {
     folio: '02',
-    name: 'Isabel Margarita Zambelli Matta',
+    name: 'Isabel Zambelli',
     area: 'Curaduría',
     detail:
       'Curaduría de la obra y relato de la Cartografía Artística Digital',
@@ -52,7 +52,7 @@ const equipo: Integrante[] = [
   },
   {
     folio: '06',
-    name: 'Alex Daniel Barril Saldivia',
+    name: 'Alex Barril',
     area: 'Gestión y participación',
     detail: 'Gestor de participación y comunicaciones',
   },
