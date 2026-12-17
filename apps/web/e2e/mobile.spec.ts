@@ -15,7 +15,7 @@ test.describe('Mobile Responsiveness', () => {
     
     await page.click('text=Menú');
     await page.click('text=El Proyecto');
-    await expect(page).toHaveURL('/proyecto');
+    await expect(page).toHaveURL('/proyecto/');
   });
 
   test('should display creadoras page correctly on mobile', async ({ page }) => {

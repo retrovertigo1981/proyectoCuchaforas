@@ -33,7 +33,7 @@ type ArtesanaApi = {
 
 Por eso `/artesanas` devuelve un **array plano** (no `{ data, meta }`) y acepta `page` / `per_page` en `snake_case`, igual que el cliente actual. Ver ADR 0003.
 
-Campos adicionales permitidos (`slug`, `date`, `modified`, `link`) pueden incluirse sin romper nada; el frontend solo lee `id`, `title.rendered` y `acf`.
+Campos adicionales permitidos (`slug`, `slug_history`, `date`, `modified`, `link`) pueden incluirse sin romper nada; el frontend solo lee `id`, `title.rendered` y `acf`.
 
 ---
 
@@ -92,6 +92,13 @@ Comportamiento:
 ### 2.3 `GET /artesanas/{id}`
 
 Devuelve un `ArtesanaApi`. `404` (`artesana_not_found`) si no existe o no está publicada.
+
+### 2.3.1 `GET /artesanas/{slug}`
+
+Variante por slug (URL amigable, p. ej. `/artesanas/rosa-painequeo`) que busca
+una artesana publicada por `post_name` y devuelve el mismo `ArtesanaApi` o `404`
+(`artesana_not_found`). El campo `slug_history` expone los slugs anteriores para
+generar redirecciones 301 en el build del frontend.
 
 ### 2.4 `POST /contacto`
 

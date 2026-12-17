@@ -39,6 +39,24 @@ function cuchaforas_field( $name, $post_id, $default = '' ) {
 }
 
 /**
+ * Devuelve el historial de slugs anteriores de una artesana.
+ *
+ * @param int $post_id ID del post.
+ * @return string[] Slugs anteriores válidos.
+ */
+function cuchaforas_slug_history( $post_id ) {
+	$history = get_post_meta( $post_id, '_cuchaforas_slugs_anteriores', true );
+
+	if ( ! is_array( $history ) ) {
+		return array();
+	}
+
+	$clean = array_map( 'sanitize_title', array_filter( $history ) );
+
+	return array_values( array_unique( array_filter( $clean ) ) );
+}
+
+/**
  * Serializa una artesana a la forma que ya consume el frontend.
  *
  * - `title.rendered` usa el título nativo.
@@ -53,10 +71,11 @@ function cuchaforas_serialize_artesana( $post ) {
 	$id = (int) $post->ID;
 
 	return array(
-		'id'       => $id,
-		'slug'     => $post->post_name,
-		'date'     => get_post_time( 'c', true, $post ),
-		'modified' => get_post_modified_time( 'c', true, $post ),
+		'id'          => $id,
+		'slug'        => $post->post_name,
+		'slug_history' => cuchaforas_slug_history( $id ),
+		'date'        => get_post_time( 'c', true, $post ),
+		'modified'    => get_post_modified_time( 'c', true, $post ),
 		'title'    => array(
 			'rendered' => get_the_title( $post ),
 		),

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
+import { Link } from 'react-router';
 import { motion } from 'framer-motion';
 import { Grid, Map, Network } from 'lucide-react';
 import ConstellationMapImproved from '@/components/ConstellationMapImproved';
@@ -7,12 +7,13 @@ import { regiones } from '@/data/artesanas';
 import { useArtesanas } from '@/hooks/useArtesanas';
 import { Banner } from '@/components/Banner';
 import { Footer } from '@/components/Footer';
+import { Seo } from '@/components/Seo';
+import { buildArtesanasMeta } from '@/seo/meta';
 import { getColorForArtesana } from '@/utils/colors';
 
 type ViewMode = 'constellation' | 'gallery';
 
 export default function Artesanas() {
-  const navigate = useNavigate();
   const [viewMode, setViewMode] = useState<ViewMode>('constellation');
   const [selectedDisciplina, setSelectedDisciplina] = useState<string | null>(
     null
@@ -21,6 +22,7 @@ export default function Artesanas() {
 
   // Usar el hook personalizado para manejo de datos
   const { artesanas, loading, error, disciplinas } = useArtesanas();
+  const pageMeta = buildArtesanasMeta(artesanas);
 
   // Filtrar artesanas (solo para la vista de galería)
   const filteredArtesanas = artesanas.filter((artesana) => {
@@ -37,8 +39,20 @@ export default function Artesanas() {
 
   return (
     <div className="min-h-screen bg-background">
+      <Seo meta={pageMeta} />
       <Banner />
       <main id="main-content" className="min-h-screen">
+        <section className="container mx-auto px-4 pb-6 pt-10 text-center sm:px-6 lg:px-8">
+          <h1 className="font-display text-4xl font-semibold text-foreground sm:text-5xl">
+            Artesanas y creadoras de Chile
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            Explora la cartografía artística de Cucháforas: mujeres que crean y
+            crían, con sus oficios, territorios e historias de crianza y
+            cuidado.
+          </p>
+        </section>
+
         {/* Loading State */}
         {loading && (
           <div className="flex items-center justify-center min-h-[90vh]">
@@ -79,6 +93,7 @@ export default function Artesanas() {
                   <div className="flex items-center gap-2 bg-muted rounded-lg p-1">
                     <button
                       onClick={() => setViewMode('constellation')}
+                      aria-pressed={viewMode === 'constellation'}
                       className={`flex items-center gap-2 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                         viewMode === 'constellation'
                           ? 'bg-background text-foreground shadow-sm'
@@ -90,6 +105,7 @@ export default function Artesanas() {
                     </button>
                     <button
                       onClick={() => setViewMode('gallery')}
+                      aria-pressed={viewMode === 'gallery'}
                       className={`flex items-center gap-2 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                         viewMode === 'gallery'
                           ? 'bg-background text-foreground shadow-sm'
@@ -197,25 +213,36 @@ export default function Artesanas() {
             </div>
 
             {/* Contenido */}
-            {viewMode === 'constellation' ? (
-              // Modo Constelación - Pasamos los filtros como props
+            {/* Modo Constelación - Pasamos los filtros como props */}
+            {viewMode === 'constellation' && (
               <ConstellationMapImproved
                 artesanas={artesanas}
                 selectedDisciplina={selectedDisciplina}
                 selectedRegion={selectedRegion}
               />
-            ) : (
-              // Modo Galería
-              <div className="relative mt-11 container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                  {filteredArtesanas.map((artesana, index) => (
-                    <motion.div
-                      key={artesana.id}
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: index * 0.05 }}
-                      onClick={() => navigate(`/creadoras/${artesana.id}`)}
-                      className="group cursor-pointer"
+            )}
+
+            {/* Modo Galería: siempre en el DOM para no perder los enlaces
+                a las fichas en el HTML prerenderizado (SEO y accesibilidad).
+                Se mantiene oculta en la vista de constelación y las imágenes
+                solo se renderizan cuando la galería está activa. */}
+            <div
+              hidden={viewMode !== 'gallery'}
+              className="relative mt-11 container mx-auto px-4 sm:px-6 lg:px-8 py-12"
+            >
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                {filteredArtesanas.map((artesana, index) => (
+                  <motion.div
+                    key={artesana.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.05 }}
+                    className="group"
+                  >
+                    <Link
+                      to={`/creadoras/${artesana.slug ?? artesana.id}/`}
+                      aria-label={`Ver ficha de ${artesana.nombre}`}
+                      className="block cursor-pointer rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     >
                       <div className="bg-card rounded-xl overflow-hidden border border-border hover:border-primary transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
                         {/* Portrait placeholder */}
@@ -225,10 +252,12 @@ export default function Artesanas() {
                             backgroundColor: getColorForArtesana(artesana.id),
                           }}
                         >
-                          {artesana.imagenUrl ? (
+                          {viewMode === 'gallery' && artesana.imagenUrl ? (
                             <img
                               src={artesana.imagenUrl}
                               alt={artesana.nombre}
+                              loading="lazy"
+                              decoding="async"
                               className="w-full h-full object-cover"
                               onError={(e) => {
                                 // Fallback to initials if image fails to load
@@ -261,11 +290,11 @@ export default function Artesanas() {
                           )}
                         </div>
                       </div>
-                    </motion.div>
-                  ))}
-                </div>
+                    </Link>
+                  </motion.div>
+                ))}
               </div>
-            )}
+            </div>
           </>
         )}
       </main>

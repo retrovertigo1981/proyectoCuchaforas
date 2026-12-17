@@ -1,6 +1,10 @@
 import { motion } from 'framer-motion';
 import { Banner } from '@/components/Banner';
 import { Footer } from '@/components/Footer';
+import { Seo } from '@/components/Seo';
+import { getMetaForPath } from '@/seo/meta';
+
+const PAGE_META = getMetaForPath('/equipo');
 
 const fadeUp = {
   initial: { opacity: 0, y: 28 },
@@ -78,6 +82,7 @@ const ficha = [
 export default function Equipo() {
   return (
     <div className="min-h-screen bg-background">
+      <Seo meta={PAGE_META} />
       <Banner />
       <main id="main-content">
         {/* Portada */}

@@ -1,34 +1,24 @@
 import { Toaster as Sonner } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import type { QueryClient } from '@tanstack/react-query';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { Routes, Route } from 'react-router';
-import { Suspense, lazy } from 'react';
 import Inicio from '@/pages/Inicio';
-import { LoadingScreen } from '@/components/LoadingScreen';
+import Proyecto from '@/pages/Proyecto';
+import Proceso from '@/pages/Proceso';
+import Artesanas from '@/pages/Artesanas';
+import ArtesanaDetailPage from '@/pages/ArtesanaDetailPage';
+import Equipo from '@/pages/Equipo';
+import Contacto from '@/pages/Contacto';
+import NotFound from '@/pages/NotFound';
 
-const Proyecto = lazy(() => import('@/pages/Proyecto'));
-const Proceso = lazy(() => import('@/pages/Proceso'));
-const Artesanas = lazy(() => import('@/pages/Artesanas'));
-const ArtesanaDetailPage = lazy(() => import('@/pages/ArtesanaDetailPage'));
-const Equipo = lazy(() => import('@/pages/Equipo'));
-const Contacto = lazy(() => import('@/pages/Contacto'));
-const NotFound = lazy(() => import('@/pages/NotFound'));
+interface AppProps {
+  queryClient: QueryClient;
+}
 
-const LoadingFallback = () => (
-  <div className="min-h-screen flex items-center justify-center bg-background">
-    <div className="text-center">
-      <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full mx-auto mb-4" />
-      <p className="text-muted-foreground text-sm">Cargando...</p>
-    </div>
-  </div>
-);
-
-const queryClient = new QueryClient();
-
-const App = () => (
+const App = ({ queryClient }: AppProps) => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
-      <LoadingScreen />
       <Sonner />
       <a
         href="#main-content"
@@ -38,13 +28,13 @@ const App = () => (
       </a>
       <Routes>
         <Route path="/" element={<Inicio />} />
-        <Route path="/proyecto" element={<Suspense fallback={<LoadingFallback />}><Proyecto /></Suspense>} />
-        <Route path="/proceso" element={<Suspense fallback={<LoadingFallback />}><Proceso /></Suspense>} />
-        <Route path="/creadoras" element={<Suspense fallback={<LoadingFallback />}><Artesanas /></Suspense>} />
-        <Route path="/creadoras/:id" element={<Suspense fallback={<LoadingFallback />}><ArtesanaDetailPage /></Suspense>} />
-        <Route path="/equipo" element={<Suspense fallback={<LoadingFallback />}><Equipo /></Suspense>} />
-        <Route path="/contacto" element={<Suspense fallback={<LoadingFallback />}><Contacto /></Suspense>} />
-        <Route path="*" element={<Suspense fallback={<LoadingFallback />}><NotFound /></Suspense>} />
+        <Route path="/proyecto" element={<Proyecto />} />
+        <Route path="/proceso" element={<Proceso />} />
+        <Route path="/creadoras" element={<Artesanas />} />
+        <Route path="/creadoras/:slug" element={<ArtesanaDetailPage />} />
+        <Route path="/equipo" element={<Equipo />} />
+        <Route path="/contacto" element={<Contacto />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </TooltipProvider>
   </QueryClientProvider>

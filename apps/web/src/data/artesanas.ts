@@ -2,6 +2,8 @@ export type Region = 'Norte' | 'Central' | 'Sur' | 'Insular' | 'Internacional';
 
 export interface Artesana {
   id: string;
+  slug?: string;
+  modified?: string;
   nombre: string;
   disciplina: string;
   region: Region | null;

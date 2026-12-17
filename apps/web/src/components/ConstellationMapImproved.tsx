@@ -391,7 +391,7 @@ export default function ConstellationMapImproved({
         const localY = e.clientY - rect.top;
         const artesana = findArtesanaAtPosition(localX, localY);
         if (artesana) {
-          navigate(`/creadoras/${artesana.id}`);
+          navigate(`/creadoras/${artesana.slug ?? artesana.id}/`);
         }
       }
 

@@ -14,11 +14,11 @@ import logo from '@/assets/img/cuchaforas_logo_rojo.svg';
 
 const navigation = [
   { name: 'Inicio', href: '/' },
-  { name: 'El Proyecto', href: '/proyecto' },
-  { name: 'El Proceso', href: '/proceso' },
-  { name: 'Las Creadoras', href: '/creadoras' },
-  { name: 'Quiénes Somos', href: '/equipo' },
-  { name: 'Contacto', href: '/contacto' },
+  { name: 'El Proyecto', href: '/proyecto/' },
+  { name: 'El Proceso', href: '/proceso/' },
+  { name: 'Las Creadoras', href: '/creadoras/' },
+  { name: 'Quiénes Somos', href: '/equipo/' },
+  { name: 'Contacto', href: '/contacto/' },
 ];
 
 interface NavbarProps {

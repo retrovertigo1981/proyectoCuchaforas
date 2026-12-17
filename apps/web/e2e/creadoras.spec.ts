@@ -16,7 +16,7 @@ test.describe('Creadoras Page', () => {
 
   test('should switch to gallery view', async ({ page }) => {
     await page.click('text=Galería');
-    await expect(page.locator('text=Artesanas')).toBeVisible();
+    await expect(page.locator('text=Artesanas').first()).toBeVisible();
   });
 
   test('should filter by disciplina', async ({ page }) => {

@@ -7,17 +7,17 @@ test.describe('Navigation', () => {
     // Navigate to Proyecto
     await page.click('text=Menú');
     await page.click('text=El Proyecto');
-    await expect(page).toHaveURL('/proyecto');
+    await expect(page).toHaveURL('/proyecto/');
     
     // Navigate to Equipo
     await page.click('text=Menú');
     await page.click('text=Quiénes Somos');
-    await expect(page).toHaveURL('/equipo');
+    await expect(page).toHaveURL('/equipo/');
     
     // Navigate to Contacto
     await page.click('text=Menú');
     await page.click('text=Contacto');
-    await expect(page).toHaveURL('/contacto');
+    await expect(page).toHaveURL('/contacto/');
     
     // Navigate back to home
     await page.click('text=Menú');

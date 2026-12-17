@@ -4,11 +4,15 @@ import { useRef, useState, useCallback, useEffect } from 'react';
 import { Howl } from 'howler';
 import { Volume2, VolumeX } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
+import { LoadingScreen } from '@/components/LoadingScreen';
+import { Seo } from '@/components/Seo';
+import { getMetaForPath } from '@/seo/meta';
 import { useMobile } from '@/hooks/useMobile';
 import logoLetters from '@/assets/img/cuchaforas_logo_letters.svg';
 
 const AUDIO_SRC = '/sonidos/Voz_cuchaforas.mp3';
 const INVITE_TIMEOUT_MS = 10000;
+const PAGE_META = getMetaForPath('/');
 
 const Inicio = () => {
   const navigate = useNavigate();
@@ -29,7 +33,7 @@ const Inicio = () => {
   });
   const [introDone, setIntroDone] = useState(() => {
     if (typeof window === 'undefined') return false;
-    return sessionStorage.getItem('intro_complete') === 'true';
+    return localStorage.getItem('intro_complete') === 'true';
   });
 
   const hideTimerRef = useRef<number | null>(null);
@@ -176,7 +180,7 @@ const Inicio = () => {
 
     // Cubre el caso en que el intro ya terminó antes de montar este listener.
     const fallback = window.setTimeout(() => {
-      if (sessionStorage.getItem('intro_complete') === 'true') {
+      if (localStorage.getItem('intro_complete') === 'true') {
         setIntroDone(true);
       }
     }, 300);
@@ -208,6 +212,8 @@ const Inicio = () => {
       id="main-content"
       className="fixed inset-0 h-[100dvh] w-full overflow-hidden bg-[#0a0a0a]"
     >
+      <Seo meta={PAGE_META} />
+      <LoadingScreen />
       <motion.img
         src="/cuchaforas_home_image.webp"
         alt=""
@@ -308,8 +314,13 @@ const Inicio = () => {
           }}
         />
 
-        <p className="mb-3 max-w-md text-center font-display text-sm leading-relaxed text-white/80 sm:text-base">
+        <h1 className="mb-3 max-w-md text-center font-display text-sm font-normal leading-relaxed text-white/80 sm:text-base">
           Cartografía artística de mujeres que crean y crían en Chile.
+        </h1>
+
+        <p className="sr-only">
+          Cucháforas es una cartografía artística digital que reúne historias,
+          obras y oficios de mujeres artesanas de Chile que crean y crían.
         </p>
 
         <motion.button
@@ -318,7 +329,7 @@ const Inicio = () => {
           transition={{ delay: 0.6, duration: 0.6 }}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          onClick={() => navigate('/creadoras')}
+          onClick={() => navigate('/creadoras/')}
           className="relative group"
         >
           <div
@@ -339,7 +350,7 @@ const Inicio = () => {
           className="mt-4"
         >
           <Link
-            to="/proyecto"
+            to="/proyecto/"
             className="group inline-flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-[0.2em] text-white/75 transition-colors hover:text-white sm:text-sm"
           >
             Conoce el proyecto

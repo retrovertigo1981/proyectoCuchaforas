@@ -61,7 +61,7 @@ export const TrabajoViewer = ({
     };
   }, [abierta, onClose]);
 
-  if (!imagen) {
+  if (!imagen || typeof document === 'undefined') {
     return null;
   }
 

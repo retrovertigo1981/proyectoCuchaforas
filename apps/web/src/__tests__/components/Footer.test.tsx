@@ -38,16 +38,16 @@ describe('Footer', () => {
     expect(inicioLink).toHaveAttribute('href', '/');
     
     const proyectoLink = screen.getByText('El Proyecto').closest('a');
-    expect(proyectoLink).toHaveAttribute('href', '/proyecto');
+    expect(proyectoLink).toHaveAttribute('href', '/proyecto/');
     
     const creadorasLink = screen.getByText('Las Creadoras').closest('a');
-    expect(creadorasLink).toHaveAttribute('href', '/creadoras');
+    expect(creadorasLink).toHaveAttribute('href', '/creadoras/');
     
     const equipoLink = screen.getByText('Quiénes Somos').closest('a');
-    expect(equipoLink).toHaveAttribute('href', '/equipo');
+    expect(equipoLink).toHaveAttribute('href', '/equipo/');
     
     const contactoLink = screen.getByText('Contacto').closest('a');
-    expect(contactoLink).toHaveAttribute('href', '/contacto');
+    expect(contactoLink).toHaveAttribute('href', '/contacto/');
   });
 
   it('should render Cuchaforas logo', () => {

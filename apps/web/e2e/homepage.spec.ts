@@ -14,7 +14,7 @@ test.describe('Homepage', () => {
   test('should navigate to creadoras page', async ({ page }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     await page.click('text=Explorar la Cartografía');
-    await expect(page).toHaveURL('/creadoras');
+    await expect(page).toHaveURL('/creadoras/');
   });
 });
 
@@ -26,8 +26,8 @@ test.describe('Homepage audio invite', () => {
 
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => {
-      sessionStorage.setItem('hasVisited', 'true');
-      sessionStorage.setItem('intro_complete', 'true');
+      localStorage.setItem('hasVisited', 'true');
+      localStorage.setItem('intro_complete', 'true');
       sessionStorage.removeItem('audio_interacted');
       sessionStorage.removeItem('audio_invite_dismissed');
     });

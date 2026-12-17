@@ -157,7 +157,7 @@ describe('Navbar', () => {
     
     const links = screen.getAllByRole('link');
     const navLinks = links.filter(link => 
-      ['/', '/proyecto', '/creadoras', '/equipo', '/contacto'].includes(
+      ['/', '/proyecto/', '/creadoras/', '/equipo/', '/contacto/'].includes(
         link.getAttribute('href') || ''
       )
     );
@@ -166,7 +166,7 @@ describe('Navbar', () => {
   });
 
   it('should highlight active page in menu', () => {
-    renderWithRouter('/proyecto');
+    renderWithRouter('/proyecto/');
     const menuButton = screen.getByText('Menú').closest('button');
     fireEvent.click(menuButton!);
     

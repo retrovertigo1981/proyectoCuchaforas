@@ -28,6 +28,7 @@ require_once CUCHAFORAS_CORE_PATH . 'includes/rest.php';
 require_once CUCHAFORAS_CORE_PATH . 'includes/hardening.php';
 require_once CUCHAFORAS_CORE_PATH . 'includes/contacto.php';
 require_once CUCHAFORAS_CORE_PATH . 'includes/mailer.php';
+require_once CUCHAFORAS_CORE_PATH . 'includes/deploy-webhook.php';
 
 /**
  * Aviso si Secure Custom Fields no está activo.

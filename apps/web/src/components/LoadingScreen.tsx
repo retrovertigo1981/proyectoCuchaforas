@@ -18,7 +18,7 @@ const FADE_MS = 700;
 const INTRO_COMPLETE_EVENT = 'cuchaforas:intro-complete';
 
 const markIntroComplete = () => {
-  sessionStorage.setItem('intro_complete', 'true');
+  localStorage.setItem('intro_complete', 'true');
   window.dispatchEvent(new Event(INTRO_COMPLETE_EVENT));
 };
 
@@ -28,7 +28,7 @@ export const LoadingScreen = () => {
   const [initialSeen] = useState(
     () =>
       typeof window !== 'undefined' &&
-      sessionStorage.getItem('hasVisited') === 'true'
+      localStorage.getItem('hasVisited') === 'true'
   );
   const [visible, setVisible] = useState(false);
   const [phase, setPhase] = useState<'phrases' | 'logo' | 'fading'>('phrases');
@@ -53,7 +53,7 @@ export const LoadingScreen = () => {
       '(prefers-reduced-motion: reduce)'
     ).matches;
 
-    sessionStorage.setItem('hasVisited', 'true');
+    localStorage.setItem('hasVisited', 'true');
 
     if (reduceMotion) {
       markIntroComplete();

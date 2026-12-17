@@ -1,19 +1,18 @@
-import { useParams, useNavigate } from 'react-router';
+import { Navigate, useNavigate, useParams } from 'react-router';
 import { ArtesanaDetail } from '@/components/ArtesanaDetail';
 
 export default function ArtesanaDetailPage() {
-    const { id } = useParams<{ id: string }>();
-    const navigate = useNavigate();
+  const { slug } = useParams<{ slug: string }>();
+  const navigate = useNavigate();
 
-    if (!id) {
-        navigate('/creadoras');
-        return null;
-    }
+  if (!slug) {
+    return <Navigate to="/creadoras/" replace />;
+  }
 
-    return (
-        <ArtesanaDetail
-            artesanaId={id}
-            onBack={() => navigate('/creadoras')}
-        />
-    );
+  return (
+    <ArtesanaDetail
+      artesanaId={slug}
+      onBack={() => navigate('/creadoras/')}
+    />
+  );
 }

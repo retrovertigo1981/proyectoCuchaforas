@@ -74,6 +74,23 @@ function cuchaforas_register_rest_routes() {
 			),
 		)
 	);
+
+	register_rest_route(
+		'cuchaforas/v1',
+		'/artesanas/(?P<slug>[a-z0-9-]+)',
+		array(
+			'methods'             => 'GET',
+			'callback'            => 'cuchaforas_rest_artesana_by_slug',
+			'permission_callback' => '__return_true',
+			'args'                => array(
+				'slug' => array(
+					'type'              => 'string',
+					'required'          => true,
+					'sanitize_callback' => 'sanitize_title',
+				),
+			),
+		)
+	);
 }
 
 /**
@@ -155,6 +172,40 @@ function cuchaforas_rest_artesana( WP_REST_Request $request ) {
 	$post = get_post( $id );
 
 	if ( ! $post || 'artesana' !== $post->post_type || 'publish' !== $post->post_status ) {
+		return new WP_Error(
+			'artesana_not_found',
+			__( 'La artesana solicitada no existe o no está publicada.', 'cuchaforas-core' ),
+			array( 'status' => 404 )
+		);
+	}
+
+	$response = rest_ensure_response( cuchaforas_serialize_artesana( $post ) );
+	$response->header( 'Cache-Control', 'public, max-age=120' );
+
+	return $response;
+}
+
+/**
+ * Detalle de una artesana por slug (URL amigable).
+ *
+ * @param WP_REST_Request $request Request.
+ * @return WP_REST_Response|WP_Error
+ */
+function cuchaforas_rest_artesana_by_slug( WP_REST_Request $request ) {
+	$slug  = (string) $request->get_param( 'slug' );
+	$query = new WP_Query(
+		array(
+			'post_type'           => 'artesana',
+			'post_status'         => 'publish',
+			'name'                => $slug,
+			'posts_per_page'      => 1,
+			'no_found_rows'       => true,
+			'ignore_sticky_posts' => true,
+		)
+	);
+	$post  = isset( $query->posts[0] ) ? $query->posts[0] : null;
+
+	if ( ! $post ) {
 		return new WP_Error(
 			'artesana_not_found',
 			__( 'La artesana solicitada no existe o no está publicada.', 'cuchaforas-core' ),

@@ -5,8 +5,12 @@ import HCaptcha from '@hcaptcha/react-hcaptcha';
 import { toast } from 'sonner';
 import { Banner } from '@/components/Banner';
 import { Footer } from '@/components/Footer';
+import { Seo } from '@/components/Seo';
+import { getMetaForPath } from '@/seo/meta';
 import { BloggerIcon } from '@/components/icons/BloggerIcon';
 import { apiUrl } from '@/lib/api';
+
+const PAGE_META = getMetaForPath('/contacto');
 
 type ContactoResponse = {
   success?: boolean;
@@ -83,6 +87,7 @@ export default function Contacto() {
 
   return (
     <div className="min-h-screen bg-background">
+      <Seo meta={PAGE_META} />
       <Banner />
       <main id="main-content" className="pt-20 sm:pt-24">
         {/* Hero */}

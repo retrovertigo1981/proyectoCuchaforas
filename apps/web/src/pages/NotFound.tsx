@@ -1,10 +1,13 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router';
 import { Home, ArrowLeft } from 'lucide-react';
+import { Seo } from '@/components/Seo';
+import { NOT_FOUND_META } from '@/seo/meta';
 
 export default function NotFound() {
   return (
     <div className="min-h-screen bg-brand-purple-medium flex items-center justify-center px-4">
+      <Seo meta={NOT_FOUND_META} />
       <div className="text-center max-w-md">
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}

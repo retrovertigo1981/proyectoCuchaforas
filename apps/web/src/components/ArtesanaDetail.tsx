@@ -1,67 +1,58 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useCallback, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router';
 import { ArrowLeft, Mail, Phone, MapPin, Maximize2, Star } from 'lucide-react';
 import { fetchCompleteArtesanaData } from '@/utils/artesanasApi';
+import type { CompleteArtesanaData } from '@/types/index';
 import { TrabajoViewer } from '@/components/TrabajoViewer';
+import { Seo } from '@/components/Seo';
+import { NOT_FOUND_META, buildArtesanaMeta, type SeoMeta } from '@/seo/meta';
+import { SITE_NAME } from '@/seo/site';
 import { IMAGEN_FALLBACK } from '@/utils/imageFallback';
 
-interface CompleteArtesanaData {
-  id: string;
-  nombre: string;
-  email: string;
-  region: string;
-  comuna: string;
-  telefono: string;
-  disciplina: string;
-  historia: string;
-  motivacion: string;
-  imagenPerfil: string;
-  imagenesTrabajo: string[];
-}
-
 interface ArtesanaDetailProps {
+  /** Slug de la artesana (o ID numérico en URLs antiguas). */
   artesanaId: string;
   onBack: () => void;
 }
 
 export const ArtesanaDetail = ({ artesanaId, onBack }: ArtesanaDetailProps) => {
-  const [artesanaData, setArtesanaData] = useState<CompleteArtesanaData | null>(
-    null
-  );
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [imagenAbierta, setImagenAbierta] = useState<number | null>(null);
-
   const cerrarVisor = useCallback(() => setImagenAbierta(null), []);
 
-  useEffect(() => {
-    const loadArtesanaData = async () => {
-      setLoading(true);
-      setError(null);
+  const {
+    data: artesanaData = null,
+    isLoading: loading,
+    isError,
+  } = useQuery<CompleteArtesanaData | null>({
+    queryKey: ['artesana', artesanaId],
+    queryFn: () => fetchCompleteArtesanaData(artesanaId),
+    enabled: Boolean(artesanaId),
+    staleTime: 5 * 60 * 1000,
+  });
 
-      try {
-        const data = await fetchCompleteArtesanaData(artesanaId);
-        if (data) {
-          setArtesanaData(data);
-        } else {
-          setError('No se pudo cargar la información de la artesana');
-        }
-      } catch (err) {
-        setError('Error al cargar los datos');
-        console.error('Error loading artesana data:', err);
-      } finally {
-        setLoading(false);
-      }
-    };
+  const error = isError
+    ? 'Error al cargar los datos'
+    : !loading && !artesanaData
+      ? 'No se pudo cargar la información de la artesana'
+      : null;
 
-    if (artesanaId) {
-      loadArtesanaData();
-    }
-  }, [artesanaId]);
+  const meta: SeoMeta = artesanaData
+    ? buildArtesanaMeta(artesanaData, artesanaId)
+    : {
+        ...NOT_FOUND_META,
+        title: loading
+          ? `Cargando ficha — ${SITE_NAME}`
+          : `Artesana no encontrada — ${SITE_NAME}`,
+        path: `/creadoras/${artesanaId}`,
+        robots: 'noindex, nofollow',
+      };
 
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
+        <Seo meta={meta} />
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -77,6 +68,7 @@ export const ArtesanaDetail = ({ artesanaId, onBack }: ArtesanaDetailProps) => {
   if (error || !artesanaData) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
+        <Seo meta={meta} />
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -102,6 +94,7 @@ export const ArtesanaDetail = ({ artesanaId, onBack }: ArtesanaDetailProps) => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Seo meta={meta} />
       {/* Content */}
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6">
         <motion.div
@@ -133,6 +126,32 @@ export const ArtesanaDetail = ({ artesanaId, onBack }: ArtesanaDetailProps) => {
               <div className="w-20" /> {/* Spacer for centering */}
             </div>
           </div>
+
+          <nav
+            aria-label="Migas de pan"
+            className="px-4 pt-4 text-xs text-muted-foreground sm:px-6"
+          >
+            <ol className="flex flex-wrap items-center gap-1.5">
+              <li>
+                <Link to="/" className="hover:text-foreground hover:underline">
+                  Inicio
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <Link
+                  to="/creadoras/"
+                  className="hover:text-foreground hover:underline"
+                >
+                  Creadoras
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page" className="text-foreground">
+                {artesanaData.nombre}
+              </li>
+            </ol>
+          </nav>
 
           <div className="p-4 sm:p-6 space-y-8">
             {/* Profile Section */}

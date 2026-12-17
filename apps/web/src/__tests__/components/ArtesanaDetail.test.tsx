@@ -1,4 +1,7 @@
 import { render, screen, waitFor, fireEvent, within } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { MemoryRouter } from 'react-router';
+import type { ReactNode } from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { ArtesanaDetail } from '@/components/ArtesanaDetail';
 import * as artesanasApi from '@/utils/artesanasApi';
@@ -8,6 +11,19 @@ vi.mock('@/utils/artesanasApi', () => ({
 }));
 
 const mockFetchCompleteArtesanaData = vi.mocked(artesanasApi.fetchCompleteArtesanaData);
+
+function renderDetail(props: { artesanaId: string; onBack: () => void }) {
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  });
+  const Wrapper = ({ children }: { children: ReactNode }) => (
+    <QueryClientProvider client={queryClient}>
+      <MemoryRouter>{children}</MemoryRouter>
+    </QueryClientProvider>
+  );
+
+  return render(<ArtesanaDetail {...props} />, { wrapper: Wrapper });
+}
 
 describe('ArtesanaDetail', () => {
   const mockOnBack = vi.fn();
@@ -37,7 +53,7 @@ describe('ArtesanaDetail', () => {
       () => new Promise(() => {}) // Promise que nunca se resuelve
     );
 
-    render(<ArtesanaDetail artesanaId="1" onBack={mockOnBack} />);
+    renderDetail({ artesanaId: '1', onBack: mockOnBack });
 
     expect(screen.getByText('Cargando información...')).toBeInTheDocument();
   });
@@ -45,7 +61,7 @@ describe('ArtesanaDetail', () => {
   it('should show error state when fetch fails', async () => {
     mockFetchCompleteArtesanaData.mockRejectedValue(new Error('API Error'));
 
-    render(<ArtesanaDetail artesanaId="1" onBack={mockOnBack} />);
+    renderDetail({ artesanaId: '1', onBack: mockOnBack });
 
     await waitFor(() => {
       expect(screen.getByText('Error')).toBeInTheDocument();
@@ -58,7 +74,7 @@ describe('ArtesanaDetail', () => {
   it('should show error state when data is null', async () => {
     mockFetchCompleteArtesanaData.mockResolvedValue(null);
 
-    render(<ArtesanaDetail artesanaId="1" onBack={mockOnBack} />);
+    renderDetail({ artesanaId: '1', onBack: mockOnBack });
 
     await waitFor(() => {
       expect(screen.getByText('Error')).toBeInTheDocument();
@@ -70,7 +86,7 @@ describe('ArtesanaDetail', () => {
   it('should show artesana data when fetch succeeds', async () => {
     mockFetchCompleteArtesanaData.mockResolvedValue(mockArtesanaData);
 
-    render(<ArtesanaDetail artesanaId="1" onBack={mockOnBack} />);
+    renderDetail({ artesanaId: '1', onBack: mockOnBack });
 
     await waitFor(() => {
       expect(screen.getAllByText('María Ejemplo').length).toBeGreaterThan(0);
@@ -88,7 +104,7 @@ describe('ArtesanaDetail', () => {
   it('should call onBack when "Volver" button is clicked in error state', async () => {
     mockFetchCompleteArtesanaData.mockRejectedValue(new Error('API Error'));
 
-    render(<ArtesanaDetail artesanaId="1" onBack={mockOnBack} />);
+    renderDetail({ artesanaId: '1', onBack: mockOnBack });
 
     await waitFor(() => {
       expect(screen.getByText('Volver')).toBeInTheDocument();
@@ -103,7 +119,7 @@ describe('ArtesanaDetail', () => {
   it('should call onBack when "Volver" button is clicked in success state', async () => {
     mockFetchCompleteArtesanaData.mockResolvedValue(mockArtesanaData);
 
-    render(<ArtesanaDetail artesanaId="1" onBack={mockOnBack} />);
+    renderDetail({ artesanaId: '1', onBack: mockOnBack });
 
     await waitFor(() => {
       expect(screen.getAllByText('María Ejemplo').length).toBeGreaterThan(0);
@@ -118,7 +134,7 @@ describe('ArtesanaDetail', () => {
   it('should render profile image when available', async () => {
     mockFetchCompleteArtesanaData.mockResolvedValue(mockArtesanaData);
 
-    render(<ArtesanaDetail artesanaId="1" onBack={mockOnBack} />);
+    renderDetail({ artesanaId: '1', onBack: mockOnBack });
 
     await waitFor(() => {
       const profileImage = screen.getByAltText('María Ejemplo');
@@ -130,7 +146,7 @@ describe('ArtesanaDetail', () => {
   it('should render work images when available', async () => {
     mockFetchCompleteArtesanaData.mockResolvedValue(mockArtesanaData);
 
-    render(<ArtesanaDetail artesanaId="1" onBack={mockOnBack} />);
+    renderDetail({ artesanaId: '1', onBack: mockOnBack });
 
     await waitFor(() => {
       expect(screen.getByText('Trabajos Representativos')).toBeInTheDocument();
@@ -154,7 +170,7 @@ describe('ArtesanaDetail', () => {
 
     mockFetchCompleteArtesanaData.mockResolvedValue(dataWithoutImages);
 
-    render(<ArtesanaDetail artesanaId="1" onBack={mockOnBack} />);
+    renderDetail({ artesanaId: '1', onBack: mockOnBack });
 
     await waitFor(() => {
       expect(screen.getAllByText('María Ejemplo').length).toBeGreaterThan(0);
@@ -171,7 +187,7 @@ describe('ArtesanaDetail', () => {
 
     mockFetchCompleteArtesanaData.mockResolvedValue(dataWithoutHistoria);
 
-    render(<ArtesanaDetail artesanaId="1" onBack={mockOnBack} />);
+    renderDetail({ artesanaId: '1', onBack: mockOnBack });
 
     await waitFor(() => {
       expect(screen.getAllByText('María Ejemplo').length).toBeGreaterThan(0);
@@ -188,7 +204,7 @@ describe('ArtesanaDetail', () => {
 
     mockFetchCompleteArtesanaData.mockResolvedValue(dataWithoutMotivacion);
 
-    render(<ArtesanaDetail artesanaId="1" onBack={mockOnBack} />);
+    renderDetail({ artesanaId: '1', onBack: mockOnBack });
 
     await waitFor(() => {
       expect(screen.getAllByText('María Ejemplo').length).toBeGreaterThan(0);
@@ -205,7 +221,7 @@ describe('ArtesanaDetail', () => {
 
     mockFetchCompleteArtesanaData.mockResolvedValue(dataWithoutImage);
 
-    render(<ArtesanaDetail artesanaId="1" onBack={mockOnBack} />);
+    renderDetail({ artesanaId: '1', onBack: mockOnBack });
 
     await waitFor(() => {
       expect(screen.getByText('M')).toBeInTheDocument();
@@ -215,7 +231,7 @@ describe('ArtesanaDetail', () => {
   it('should fetch data for the correct artesanaId', async () => {
     mockFetchCompleteArtesanaData.mockResolvedValue(mockArtesanaData);
 
-    render(<ArtesanaDetail artesanaId="123" onBack={mockOnBack} />);
+    renderDetail({ artesanaId: '123', onBack: mockOnBack });
 
     expect(mockFetchCompleteArtesanaData).toHaveBeenCalledWith('123');
   });
@@ -223,7 +239,7 @@ describe('ArtesanaDetail', () => {
   it('should open the viewer when a work image is clicked', async () => {
     mockFetchCompleteArtesanaData.mockResolvedValue(mockArtesanaData);
 
-    render(<ArtesanaDetail artesanaId="1" onBack={mockOnBack} />);
+    renderDetail({ artesanaId: '1', onBack: mockOnBack });
 
     const workImage = await screen.findByAltText('Trabajo 1 de María Ejemplo');
     fireEvent.click(workImage);
@@ -240,7 +256,7 @@ describe('ArtesanaDetail', () => {
   it('should close the viewer with the close button', async () => {
     mockFetchCompleteArtesanaData.mockResolvedValue(mockArtesanaData);
 
-    render(<ArtesanaDetail artesanaId="1" onBack={mockOnBack} />);
+    renderDetail({ artesanaId: '1', onBack: mockOnBack });
 
     fireEvent.click(await screen.findByAltText('Trabajo 1 de María Ejemplo'));
     await screen.findByRole('dialog');
@@ -255,7 +271,7 @@ describe('ArtesanaDetail', () => {
   it('should close the viewer with Escape', async () => {
     mockFetchCompleteArtesanaData.mockResolvedValue(mockArtesanaData);
 
-    render(<ArtesanaDetail artesanaId="1" onBack={mockOnBack} />);
+    renderDetail({ artesanaId: '1', onBack: mockOnBack });
 
     fireEvent.click(await screen.findByAltText('Trabajo 2 de María Ejemplo'));
     await screen.findByRole('dialog');
@@ -270,7 +286,7 @@ describe('ArtesanaDetail', () => {
   it('should close the viewer when clicking the backdrop', async () => {
     mockFetchCompleteArtesanaData.mockResolvedValue(mockArtesanaData);
 
-    render(<ArtesanaDetail artesanaId="1" onBack={mockOnBack} />);
+    renderDetail({ artesanaId: '1', onBack: mockOnBack });
 
     fireEvent.click(await screen.findByAltText('Trabajo 1 de María Ejemplo'));
     const dialog = await screen.findByRole('dialog');
@@ -290,7 +306,7 @@ describe('ArtesanaDetail', () => {
 
     mockFetchCompleteArtesanaData.mockResolvedValue(dataWithSingleImage);
 
-    render(<ArtesanaDetail artesanaId="1" onBack={mockOnBack} />);
+    renderDetail({ artesanaId: '1', onBack: mockOnBack });
 
     fireEvent.click(await screen.findByAltText('Trabajo 1 de María Ejemplo'));
 
