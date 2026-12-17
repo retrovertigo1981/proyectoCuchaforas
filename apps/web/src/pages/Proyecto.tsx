@@ -3,6 +3,10 @@ import { motion, useScroll, useSpring } from 'framer-motion';
 import { Shapes, Sprout, SwatchBook } from 'lucide-react';
 import { Banner } from '@/components/Banner';
 import { Footer } from '@/components/Footer';
+import { Seo } from '@/components/Seo';
+import { getMetaForPath } from '@/seo/meta';
+
+const PAGE_META = getMetaForPath('/proyecto');
 
 const fadeUp = {
   initial: { opacity: 0, y: 32 },
@@ -27,6 +31,7 @@ export default function Proyecto() {
 
   return (
     <div className="min-h-screen bg-background">
+      <Seo meta={PAGE_META} />
       <Banner variant="overlay" />
 
       {/* Progreso de lectura */}
@@ -227,7 +232,7 @@ export default function Proyecto() {
           </motion.p>
           <motion.div {...fadeUp}>
             <Link
-              to="/creadoras"
+              to="/creadoras/"
               className="inline-flex items-center gap-2 rounded-full bg-foreground px-8 py-4 font-semibold text-background transition-opacity hover:opacity-90"
             >
               Explorar la Cartografía →
@@ -316,7 +321,7 @@ export default function Proyecto() {
               className="overflow-hidden rounded-3xl border border-border bg-card"
             >
               <img
-                src="/cuchafora_02.webp"
+                src="/cuchara_madera_yakisugi.jpg"
                 alt="Madera tallada y yakisugi"
                 className="aspect-[4/3] w-full object-cover"
               />

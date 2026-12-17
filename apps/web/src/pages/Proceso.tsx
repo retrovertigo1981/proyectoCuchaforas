@@ -3,6 +3,8 @@ import { Link } from 'react-router';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { Banner } from '@/components/Banner';
 import { Footer } from '@/components/Footer';
+import { Seo } from '@/components/Seo';
+import { getMetaForPath } from '@/seo/meta';
 import artesanaCuchaforas from '@/assets/img/artesana-cuchaforas.png';
 import cucharasMadera from '@/assets/img/cucharas-madera.png';
 
@@ -156,7 +158,31 @@ const pasos: Paso[] = [
       frame: 'max-w-md sm:max-w-lg',
     },
   },
+  {
+    num: '06',
+    title: 'Cerámica bruñida',
+    blocks: [
+      {
+        type: 'p',
+        text: 'Las cucharas de cerámica nacen de la imposibilidad de seguir tallando. En medio del proceso de realización de este proyecto mi mano resintió el gesto repetitivo, al principio fue un dolor tolerable, después mi mano derecha estaba tan inflamada que no pude seguir tallando. Esta pausa, doctor incluido, significó paralizar el proyecto por seis meses, para luego volver a empezar y volver al mismo dolor. Flexibilidad, me repetía Isabel. ¿Por qué me resistía tanto a dejar la madera? Cambia de materialidad, me respondía Isabel. Se parece tanto a la maternidad, este proyecto.',
+      },
+      {
+        type: 'p',
+        text: 'Volví a la cerámica como quien busca un refugio y lo encontré. No me duele hacer cerámica. Al comienzo me pareció que duplicar el gesto de la talla en la cerámica era la mejor manera de unificar el lenguaje con la madera, pero pronto la cerámica fue encontrando sus propias maneras, su propia forma de ser cuchara. El bruñido pareció también la manera natural de hacer las terminaciones, pero el gesto repetitivo me hacía volver el dolor inicial, entonces todas las cucharas que salieron después están desprovistas de historias, de formas, de repeticiones, de intentar que se parecieran a las de madera. Las cucharas finales pudieron ser las más libres, las más chuecas, las más desordenadas, igual que mi maternidad.',
+      },
+    ],
+    image: {
+      src: '/ceramica-brunida-procesos.jpeg',
+      alt: 'Cucharas de cerámica bruñida',
+      width: 1152,
+      height: 1600,
+      ratio: 'aspect-[3/4]',
+      frame: 'max-w-[18rem] sm:max-w-xs',
+    },
+  },
 ];
+
+const PAGE_META = getMetaForPath('/proceso');
 
 export default function Proceso() {
   const timelineRef = useRef<HTMLDivElement>(null);
@@ -172,6 +198,7 @@ export default function Proceso() {
 
   return (
     <div className="min-h-screen bg-background">
+      <Seo meta={PAGE_META} />
       <Banner />
       <main id="main-content" className="pt-20 sm:pt-24">
         {/* Cabecera */}
@@ -200,7 +227,7 @@ export default function Proceso() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="font-display mt-10 text-4xl font-semibold text-foreground sm:text-6xl"
           >
-            Cinco momentos del taller
+            Seis momentos del taller
           </motion.h1>
         </section>
 
@@ -256,9 +283,7 @@ export default function Proceso() {
                     )}
                   </div>
 
-                  <figure
-                    className={`mt-7 w-full ${paso.image.frame} rounded-xl border border-border bg-card p-3 shadow-md`}
-                  >
+                  <figure className={`mt-7 w-full ${paso.image.frame}`}>
                     <img
                       src={paso.image.src}
                       alt={paso.image.alt}
@@ -292,7 +317,7 @@ export default function Proceso() {
           </motion.blockquote>
           <motion.div {...fadeUp} className="mt-10">
             <Link
-              to="/creadoras"
+              to="/creadoras/"
               className="inline-flex items-center gap-2 rounded-full bg-foreground px-8 py-4 font-semibold text-background transition-opacity hover:opacity-90"
             >
               Explorar la Cartografía →
